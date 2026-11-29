@@ -349,6 +349,9 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   (importa do GSC), configuração de AI crawlers no Cloudflare, indexação de `*.pages.dev`,
   e URLs do blog anterior (v1): 404s e backlinks antigos no GSC → 301 no `_redirects`.
   _Onde: painéis GSC/Bing/Cloudflare._
+  _Parcial em 29/11/2026: sondagem por curl em `docs/seo-baseline/2026-11/README.md`
+  (AI crawlers 200; `*.pages.dev` e `www` sem noindex/redirect → SEO-P1-02); 301 do
+  book-club adicionado ao `_redirects`. Passos de painel (GSC/Bing/Cloudflare) pendentes do dono._
 - [ ] **SEO-P0-07** ([#830](https://github.com/craft-code-club/blog-c3/issues/830)) — Criar a skill de validação de SEO (`.claude/skills/seo-check`):
   obrigatória antes de publicar post, evento ou página nova; ajusta a avaliação ao tipo de
   conteúdo (post: título 30–65, description 120–165, headings a partir de `##`, alt text,
