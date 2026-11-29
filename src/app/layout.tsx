@@ -2,7 +2,7 @@ import MermaidInitializer from '@/components/MermaidInitializer';
 import { NavLinks } from "@/components/NavLinks";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { OG_DEFAULTS } from "@/lib/seo";
+import { OG_DEFAULTS, ogImages } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { DSA_PLATFORM_URL } from "@/lib/dsa-platform";
@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     ...OG_DEFAULTS,
+    // Cobre as páginas sem `openGraph` próprio; as demais chamam `ogImages`.
+    images: ogImages(),
   },
   robots: {
     index: true,

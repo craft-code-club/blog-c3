@@ -3,7 +3,7 @@ import { getEvent, getEvents } from '@/lib/events';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import EventDetailClient from '@/components/EventDetailClient';
-import { buildKeywords, DEFAULT_EVENT_KEYWORDS, OG_DEFAULTS } from '@/lib/seo';
+import { buildKeywords, DEFAULT_EVENT_KEYWORDS, eventBannerPath, OG_DEFAULTS, ogImages } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd, eventJsonLd } from '@/lib/structured-data';
 // O corpo do evento em Markdown usa os mesmos estilos de código dos posts.
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // imagens do Open Graph para o card do Twitter, já como summary_large_image.
     openGraph: {
       ...OG_DEFAULTS,
-      ...(event.banner && { images: [`/events/${event.banner}`] }),
+      images: ogImages(event.image, eventBannerPath(event.banner)),
     },
   };
 }
