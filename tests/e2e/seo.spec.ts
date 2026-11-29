@@ -221,9 +221,13 @@ test.describe('imagem social (og:image)', () => {
     test.skip(!withImage, 'nenhum post usa `image` no frontmatter ainda');
 
     const html = await fetchHtml(request, `/posts/${withImage!.id}`);
-    const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)![1];
+    // O HTML escapa `&` em `&amp;`; `image` pode ser URL externa ou caminho com
+    // ou sem barra inicial, que a metadata resolve contra o `SITE_URL`.
+    const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)![1].replaceAll('&amp;', '&');
+    const image = withImage!.image!;
+    const expected = /^https?:\/\//i.test(image) ? image : new URL(image.startsWith('/') ? image : `/${image}`, SITE_URL).toString();
 
-    expect(decodeURIComponent(new URL(ogImage).pathname)).toBe(withImage!.image);
+    expect(ogImage).toBe(expected);
   });
 });
 
