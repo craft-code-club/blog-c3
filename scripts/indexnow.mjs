@@ -5,12 +5,14 @@
  * Usage:
  *   node scripts/indexnow.mjs [--dry-run]
  *
- * Compares the sitemap of the build (out/sitemap.xml) with the sitemap that is
- * live before the deploy (live-sitemap.xml) and submits the new/changed URLs
- * to api.indexnow.org (removed URLs included). Never fails the pipeline: problems are only warnings.
+ * Submits to api.indexnow.org the URLs that are new or removed (sitemap of the
+ * build, out/sitemap.xml, vs the live one, live-sitemap.xml) plus the posts and
+ * events whose markdown changed in this deploy (changed-content.txt, a
+ * `git diff --name-only` list: the sitemap lastmod is the publish date, so it
+ * cannot tell an edit). Never fails the pipeline: problems are only warnings.
  *
  * Env: SITE_URL (default https://craftcodeclub.io), INDEXNOW_KEY (default: the
- * hex-named .txt file in public/), NEW_SITEMAP, LIVE_SITEMAP (paths).
+ * hex-named .txt file in public/), NEW_SITEMAP, LIVE_SITEMAP, CHANGED_CONTENT (paths).
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
@@ -18,8 +20,7 @@ const dryRun = process.argv.includes('--dry-run');
 const siteUrl = (process.env.SITE_URL || 'https://craftcodeclub.io').replace(/\/$/, '');
 const newSitemapPath = process.env.NEW_SITEMAP || 'out/sitemap.xml';
 const liveSitemapPath = process.env.LIVE_SITEMAP || 'live-sitemap.xml';
-// Static pages and topics get a build-time lastmod, so only posts/events count as "edited".
-const EDITABLE = /^\/(posts|events)\//;
+const changedContentPath = process.env.CHANGED_CONTENT || 'changed-content.txt';
 
 function warn(message) {
   console.log(`::warning::IndexNow: ${message}`);
@@ -50,10 +51,16 @@ if (next.size === 0) {
   process.exit(0);
 }
 
-const urlList = [...next].filter(([loc, lastmod]) => {
-  if (!live.has(loc)) return true;
-  return EDITABLE.test(new URL(loc).pathname) && live.get(loc) !== lastmod;
-}).map(([loc]) => loc);
+const urlList = [...next.keys()].filter((loc) => !live.has(loc));
+
+// Edited posts/events (_content/posts/<id>.md -> /posts/<id>)
+if (existsSync(changedContentPath)) {
+  for (const file of readFileSync(changedContentPath, 'utf8').split(/\r?\n/)) {
+    const m = file.trim().match(/^_content\/(posts|events)\/(.+)\.md$/);
+    const loc = m && `${siteUrl}/${m[1]}/${m[2]}`;
+    if (loc && next.has(loc) && !urlList.includes(loc)) urlList.push(loc);
+  }
+}
 
 // URLs removed in this deploy: tell the engines so they drop them.
 for (const loc of live.keys()) if (!next.has(loc)) urlList.push(loc);
