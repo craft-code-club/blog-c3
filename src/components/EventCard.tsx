@@ -1,7 +1,14 @@
 "use client";
 
 import type { Event } from "@/lib/events";
-import { isEventPast, isEventToday } from "@/lib/date";
+import {
+  EVENT_TIME_ZONE,
+  formatEventSchedule,
+  getVisitorTimeZone,
+  isEventPast,
+  isEventToday,
+} from "@/lib/date";
+import { useHydrated } from "@/lib/useHydrated";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
@@ -13,14 +20,25 @@ export default function EventCard({
   isPast: isPastProp,
   compact = false,
   featured = false,
+  now,
 }: {
   event: Event;
   isPast?: boolean;
   compact?: boolean;
   featured?: boolean;
+  /** Epoch ms used instead of `Date.now()`, so the first client render can match the static HTML. */
+  now?: number;
 }) {
-  const isToday = isEventToday(event.date, event.time);
-  const isPast = isPastProp ?? isEventPast(event.date, event.time);
+  // First render matches the static HTML (as authored, Brasília); after hydration
+  // it is converted to the visitor's timezone when that differs.
+  const hydrated = useHydrated();
+  const schedule = formatEventSchedule(
+    event.date,
+    event.time,
+    hydrated ? getVisitorTimeZone() : EVENT_TIME_ZONE,
+  );
+  const isToday = isEventToday(event.date, event.time, now);
+  const isPast = isPastProp ?? isEventPast(event.date, event.time, now);
   const hasYoutubeRegistrationLink = event.registrationLink?.includes(
     "youtube.com/watch?v=",
   );
@@ -84,12 +102,12 @@ export default function EventCard({
         <div className="p-6 flex-grow flex flex-col">
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-3">
             <time dateTime={`${event.date}T${event.time.split("-")[0]}-03:00`}>
-              {new Date(
-                `${event.date}T${event.time.split("-")[0]}-03:00`,
-              ).toLocaleDateString("pt-BR")}
+              {schedule.dateText}
             </time>
             <span>•</span>
-            <span>{event.time}</span>
+            <span>
+              {schedule.timeText} ({schedule.zoneLabel})
+            </span>
             <span>•</span>
             <span className="capitalize">{event.type}</span>
             {isToday && (
