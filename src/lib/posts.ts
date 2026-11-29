@@ -117,10 +117,9 @@ export async function getPostData(id: string): Promise<BlogPost> {
 
 function mountTopics(postId: string, slugs: string[], topicsMetadata: Record<string, Topic>): Topic[] {
   return slugs.map(slug => {
-    const topic = topicsMetadata[slug];
-    if (!topic) {
+    if (!Object.hasOwn(topicsMetadata, slug)) {
       throw new Error(`Post "${postId}": topic "${slug}" is not registered. Create _content/tags/${slug}.md`);
     }
-    return topic;
+    return topicsMetadata[slug];
   });
 }
