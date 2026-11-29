@@ -170,7 +170,7 @@ export default function EventDetailClient({ event, nextEvents, buildTime }: Prop
                     Entrar no Discord
                   </Link>
                 </div>
-              ) : new Date(event.date) > new Date() ? (
+              ) : new Date(event.date) > new Date(now) ? (
                 <div className="flex gap-3">
                   <a
                     href={getCalendarUrl(event)}
