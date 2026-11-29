@@ -32,4 +32,6 @@ Events are authored in `America/Sao_Paulo` (`EVENT_TIME_ZONE`). The static HTML 
 
 Example: an event authored as `2026-11-30`, `20:00-21:30` shows `30/11/2026 • 20:00-21:30 (Brasília)` in the static HTML, and `30/11/2026 • 23:00-00:30 (GMT)` for a visitor in Europe/Lisbon.
 
+The "Acontecendo Hoje!" badge follows the displayed zone: `isEventToday(date, time, now, timeZone)` compares the event's day and today in the same zone (São Paulo by default), and `useEventTimeZone()` (`src/lib/useHydrated.ts`) gives the zone to use (authored zone until hydration, the visitor's after). So a Tokyo visitor whose card shows `01/12/2026` is not told the event is today on 30/11.
+
 Google Calendar links and the `.ics` feed use absolute instants (`-03:00`), so they were already correct in every timezone.
