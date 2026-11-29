@@ -3,6 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { imageSize } from 'image-size';
 import { expect, test } from '@playwright/test';
+import { eventBannerPath, ogImages } from '../../src/lib/seo';
 import { SITE_URL } from '../../src/lib/site';
 import {
   DISCORD_PAGE_PATH,
@@ -204,16 +205,56 @@ test.describe('imagem social (og:image)', () => {
     });
   }
 
-  test('post sem `image` usa a imagem padrão e com `image` usa o override', async ({ request }) => {
+  test('post sem `image` usa a imagem padrão', async ({ request }) => {
     const withoutImage = posts.find((p) => !p.image);
     expect(withoutImage, 'nenhum post sem image').toBeDefined();
     const html = await fetchHtml(request, `/posts/${withoutImage!.id}`);
-    expect(html).toContain(`<meta property="og:image" content="${DEFAULT_OG_URL}"/>`);
 
+    expect(html).toContain(`<meta property="og:image" content="${DEFAULT_OG_URL}"/>`);
+  });
+
+  test('post com `image` no frontmatter usa o override', async ({ request }) => {
     const withImage = posts.find((p) => p.image);
-    if (!withImage) return;
-    const overridden = await fetchHtml(request, `/posts/${withImage.id}`);
-    expect(decodeURIComponent(new URL(overridden.match(/<meta property="og:image" content="([^"]*)"/)![1]).pathname)).toBe(withImage.image);
+    // Enquanto nenhum post adota o campo, este teste aparece como skipped em
+    // vez de passar sem asserção. O contrato do override é coberto, sem depender
+    // de conteúdo editorial, pelos testes de `ogImages` abaixo.
+    test.skip(!withImage, 'nenhum post usa `image` no frontmatter ainda');
+
+    const html = await fetchHtml(request, `/posts/${withImage!.id}`);
+    const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)![1];
+
+    expect(decodeURIComponent(new URL(ogImage).pathname)).toBe(withImage!.image);
+  });
+});
+
+test.describe('ogImages (cadeia de resolução)', () => {
+  test('o primeiro candidato definido vence e leva as dimensões do arquivo', () => {
+    const [image] = ogImages('/events/book-club-ddia.png', '/og-default.png');
+
+    expect(image).toEqual({ url: '/events/book-club-ddia.png', width: 1280, height: 720 });
+  });
+
+  test('candidatos vazios ou ausentes caem na imagem padrão', () => {
+    for (const candidates of [[], [undefined], ['', '  '], [undefined, undefined]]) {
+      expect(ogImages(...candidates)).toEqual([{ url: '/og-default.png', width: 1200, height: 630 }]);
+    }
+  });
+
+  test('o override do frontmatter vence o banner do evento', () => {
+    const [image] = ogImages('/events/dsa-a-star.png', eventBannerPath('book-club-ddia.png'));
+
+    expect(image.url).toBe('/events/dsa-a-star.png');
+  });
+
+  test('URL externa passa sem tentar ler o arquivo', () => {
+    expect(ogImages('https://example.com/card.png')).toEqual([{ url: 'https://example.com/card.png' }]);
+  });
+
+  test('eventBannerPath resolve nome relativo, caminho e URL', () => {
+    expect(eventBannerPath(undefined)).toBeUndefined();
+    expect(eventBannerPath('dsa-a-star.png')).toBe('/events/dsa-a-star.png');
+    expect(eventBannerPath('/assets/x.png')).toBe('/assets/x.png');
+    expect(eventBannerPath('https://example.com/x.png')).toBe('https://example.com/x.png');
   });
 });
 
