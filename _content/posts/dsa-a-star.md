@@ -1,7 +1,7 @@
 ---
-title: 'Algoritmo de A*'
+title: "Algoritmo A* (A-Star): caminho mais curto com heurística"
 date: '2025-02-16'
-description: 'O algoritmo A* (A-Star) é uma abordagem eficiente para encontrar o caminho mais curto em grafos, combinando heurísticas e custo real. Usado em jogos, IA e navegação, garante soluções ótimas quando a heurística é bem definida.'
+description: "Algoritmo A* (A-Star) encontra o caminho mais curto em grafos combinando custo real e heurística. Veja como funciona em jogos, IA e navegação."
 topics: ['Algoritmos', 'Grafos']
 authors:
   - name: 'Nelson Nobre'

@@ -1,7 +1,7 @@
 ---
-title: "Não existem soluções, só trade-offs: o que aprendemos no Capítulo 1 de DDIA"
+title: "Não existem soluções, só trade-offs: Capítulo 1 de DDIA"
 date: "2026-06-15"
-description: "Notas do primeiro encontro do Clube do Livro da Craft Code Club sobre Designing Data-Intensive Applications (2ª edição): trade-offs, OLTP vs. OLAP, nuvem vs. self-hosting, sistemas distribuídos, serverless e privacidade."
+description: "DDIA Capítulo 1: trade-offs, OLTP vs. OLAP, nuvem vs. self-hosting, sistemas distribuídos, serverless e privacidade. Notas do Clube do Livro da C3."
 topics: ["System Design", "Clube do Livro"]
 keywords:
   [
