@@ -1,4 +1,5 @@
 import type { Event } from '@/lib/events';
+import { getCurrentTime } from '@/lib/date';
 import { getEvent, getEvents } from '@/lib/events';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -69,7 +70,7 @@ export default async function EventPage({ params }: Props) {
         ]}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <EventDetailClient event={event!} nextEvents={nextEvents} />
+        <EventDetailClient event={event!} nextEvents={nextEvents} buildTime={getCurrentTime()} />
       </div>
     </div>
   );
