@@ -24,6 +24,18 @@ Parallel groups: {T2, T3}
 | T4 | ... | T2, T3 | todo | no |
 
 Parallel groups: none
+
+## Plan change 1 - <what the user asked or what was decided> (added after approval)
+
+**Why:** <the request or finding that changed the plan, and who approved it>
+
+| ID | Description | Depends on | Status | Parallel |
+| --- | --- | --- | --- | --- |
+| T5 | Show event times in the visitor's timezone | T4 | done | no |
+
+Parallel groups: none
 ```
 
 Status: `todo` / `in progress` / `done` / `blocked by Q<n>`.
+
+The file is kept up to date while working: a task becomes `done` the moment it is finished and verified, and anything decided or requested after approval is added as a `Plan change <n>` with its own tasks, marked `done` when implemented.
