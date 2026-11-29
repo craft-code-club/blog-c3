@@ -7,7 +7,7 @@
  *
  * Compares the sitemap of the build (out/sitemap.xml) with the sitemap that is
  * live before the deploy (live-sitemap.xml) and submits the new/changed URLs
- * to api.indexnow.org. Never fails the pipeline: problems are only warnings.
+ * to api.indexnow.org (removed URLs included). Never fails the pipeline: problems are only warnings.
  *
  * Env: SITE_URL (default https://craftcodeclub.io), INDEXNOW_KEY (default: the
  * hex-named .txt file in public/), NEW_SITEMAP, LIVE_SITEMAP (paths).
@@ -54,6 +54,9 @@ const urlList = [...next].filter(([loc, lastmod]) => {
   if (!live.has(loc)) return true;
   return EDITABLE.test(new URL(loc).pathname) && live.get(loc) !== lastmod;
 }).map(([loc]) => loc);
+
+// URLs removed in this deploy: tell the engines so they drop them.
+for (const loc of live.keys()) if (!next.has(loc)) urlList.push(loc);
 
 if (urlList.length === 0) {
   console.log('IndexNow: no new or changed URLs');
