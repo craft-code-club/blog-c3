@@ -104,20 +104,29 @@ After validation, take the open `TD` entries and bugs that do not belong to this
 
 1. **Search for duplicates** (read-only), including closed issues: `gh issue list --repo craft-code-club/blog-c3 --state all --search "<keywords>"`, then `gh issue view <N> --comments` on candidates.
 2. Decide: **new issue**, **comment on an existing one** (it exists but lacks detail), or **nothing** (already well described).
-3. Draft it. For a new issue, read the matching `.github/ISSUE_TEMPLATE/*.yml` (`bug-report`, `feature-request`, `task`, `documentation`) and fill the same fields with enough detail that someone with no context knows what it is, where, how to reproduce, expected vs actual, and impact. Content in Portuguese, field titles as in the template. See [issue-triage](references/issue-triage.md).
-4. **Show the user one report** with every draft (new issue or comment, duplicates checked) and ask which to approve. Only then run `gh issue create` / `gh issue comment`. New-issue bodies and comments start with the signature (hard rule 6). Reference the current PR in the issue when there is one.
+3. Draft it. For a new issue, read the matching `.github/ISSUE_TEMPLATE/*.yml` (`bug-report`, `feature-request`, `task`, `documentation`) and fill the same fields with enough detail that someone with no context knows what it is, where, how to reproduce, expected vs actual, and impact. Content in English, field titles as in the template. See [issue-triage](references/issue-triage.md).
+4. **Show the user one report** with every draft (new issue or comment, duplicates checked) and ask which to approve. Only then run `gh issue create` / `gh issue comment`. New-issue bodies and comments start with the signature (hard rule 6). Everything posted on GitHub is written in English. Reference the current PR in the issue when there is one.
 
-Whatever the user approves, record the outcome in `TechnicalDebt.md` (`decided: <decision>, issue #N`).
+Whatever the user approves, record the outcome in `TechnicalDebt.md` (`decided: <decision>, issue #N`). Always write the issue number when one was created or commented, because the PR summary (section 7) reuses it to show the debt is tracked.
 
 ## 7. Commit, PR and pr-watch
 
 1. When validation has passed, tell the user and **ask for authorization to commit**. Do not commit before a clear yes.
 2. With authorization: commit using the `git-commit` skill (Conventional Commits, English). Push and PR only if the user asked for them or says yes when asked.
-3. Open the PR with `.github/PULL_REQUEST_TEMPLATE.md` (English headings, content in Portuguese), starting with the signature above the first heading (hard rule 6), with `Resolves #N` when there is an issue.
+3. Open the PR with `.github/PULL_REQUEST_TEMPLATE.md` (English headings and content), starting with the signature above the first heading (hard rule 6), with `Resolves #N` when there is an issue.
+   End the body with a **Session summary**. `docs/sessions/` is git-ignored, so the PR is the only place reviewers can see what was decided without them. Give key points only, one line per entry, not the detail of the session files, and omit a subsection with no entries:
+   - **Assumptions**: each `A<n>`, what was assumed and why.
+   - **Bugs found**: each one, and whether it was fixed in this PR or tracked in an issue.
+   - **Technical debt**: each `TD<n>`, with the issue that tracks it (`TD1 → #1234`), or `not tracked yet` if none was created.
+   - **Breaking changes / plan changes**: what was approved and what changed.
+
+   Leave out `Questions.md`: its answers already shaped the plan, and anything that outlived them is an assumption.
 4. **Immediately invoke the `pr-watch` skill.** Do not wait to be asked.
 
 ## 8. When the feature is done
 
 Suggest moving assumptions that should outlive the session into project documentation. Show any open `TD` entries and offer to move them to a backlog first, because the file is their only record. Then ask once whether to delete the session files, all together; never without approval. Feature documentation is not a session file and is never deleted.
+
+If the PR is already open and the session files changed since the summary was written (for example a `TD` got an issue), tell the user the PR summary is out of date. Do not edit the PR body unprompted.
 
 Close with a short summary: what was done, the evidence per acceptance criterion, issues created or commented (links), and what is still pending a decision.
