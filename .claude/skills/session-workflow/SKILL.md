@@ -17,6 +17,17 @@ A session is one chat. Its id is a timestamp `yyyyMMddHHmmss` (for example `2026
 | `docs/sessions/<session-id>.Assumptions.md` | Decisions made **without asking**, in detail | [assumptions](references/templates/assumptions.md) |
 | `docs/sessions/<session-id>.TechnicalDebt.md` | Off-path debt awaiting the user's decision | [technical-debt](references/templates/technical-debt.md) |
 
+## The session files are living documents
+
+They are not written once and left behind: they are the only record the next chat (or the user, reading over your shoulder) has of where the work stands, so a stale file is worse than none. Update them **during** the implementation, at the moment something changes, never in a batch at the end:
+
+- **Plan:** set a task to `in progress` when you start it and to `done` as soon as it is finished and verified, before starting the next one. Keep "Last stopped at" current. A task whose code is written but not yet checked is still `in progress`.
+- **New decisions and scope changes** found while implementing (the user asks for something extra, an approach changes, a stage is added): add them to the Plan as new tasks or a stage, under a heading such as `Plan change <n>`, with the reason and the user's approval when needed. Give each one a status and mark it `done` when implemented. The Plan then shows everything that was actually built, not only what was first approved.
+- **Assumptions:** add the entry when you decide, and when a later change supersedes or invalidates one, edit it (say what replaced it) instead of leaving it wrong.
+- **Questions and TechnicalDebt:** record answers and decisions as they arrive; extend an existing `TD` when you find more of the same debt instead of leaving it out of date.
+
+Before each reply to the user that reports progress, check that the files say the same thing you are about to say.
+
 `docs/sessions/` is git-ignored in this repo (it is working state, and the repo is public). If `.gitignore` lacks that line, add it as the first change of the session and tell the user.
 
 ## Hard rules
@@ -69,7 +80,7 @@ This repo runs a Next.js with breaking changes (see `AGENTS.md`): read the relev
 
 ## 4. While working
 
-After every task or agent activity, update statuses and "Last stopped at" so the next chat can continue even if this one ends abruptly. Edit the plan when an answer changes it and say what changed.
+After every task or agent activity, update statuses and "Last stopped at" so the next chat can continue even if this one ends abruptly (see "The session files are living documents"). Mark each task `done` as it finishes, not at the end. Edit the plan when an answer or a new request changes it: add the new tasks with a status, say what changed, and mark them `done` when implemented.
 
 When you find one of these, act as follows:
 
