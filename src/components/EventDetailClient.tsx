@@ -2,7 +2,7 @@
 
 import type { Event, EventDetail } from '@/lib/events';
 import { isEventToday, getCurrentTime } from '@/lib/date';
-import { useHydrated } from '@/lib/useHydrated';
+import { useEventTimeZone, useHydrated } from '@/lib/useHydrated';
 import { DISCORD_PAGE_PATH } from '@/lib/discord';
 import { absoluteUrl } from '@/lib/site';
 import Image from 'next/image';
@@ -23,7 +23,7 @@ interface Props {
 export default function EventDetailClient({ event, nextEvents, buildTime }: Props) {
   // Hydrate with the build-time clock, then switch to the real one after hydration
   const now = useHydrated() ? getCurrentTime() : buildTime;
-  const isToday = isEventToday(event.date, event.time, now);
+  const isToday = isEventToday(event.date, event.time, now, useEventTimeZone());
 
   const dsaTopic = getDsaTopicForContent(event.id);
 

@@ -1,11 +1,7 @@
 'use client';
 
-import {
-  EVENT_TIME_ZONE,
-  formatEventSchedule,
-  getVisitorTimeZone,
-} from '@/lib/date';
-import { useHydrated } from '@/lib/useHydrated';
+import { formatEventSchedule } from '@/lib/date';
+import { useEventTimeZone } from '@/lib/useHydrated';
 
 interface Props {
   date: string;
@@ -22,12 +18,11 @@ const LONG_DATE: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', y
  * hydration it is converted to the visitor's timezone when that differs.
  */
 export default function EventSchedule({ date, time, longDate = false }: Props) {
-  const hydrated = useHydrated();
   const day = date.slice(0, 10);
   const { dateText, timeText, zoneLabel } = formatEventSchedule(
     day,
     time,
-    hydrated ? getVisitorTimeZone() : EVENT_TIME_ZONE,
+    useEventTimeZone(),
     longDate ? LONG_DATE : undefined,
   );
 

@@ -6,6 +6,7 @@ import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
+import { useEventTimeZone } from "@/lib/useHydrated";
 import EventSchedule from "./EventSchedule";
 import EventTags from "./EventTags";
 
@@ -23,7 +24,9 @@ export default function EventCard({
   /** Epoch ms used instead of `Date.now()`, so the first client render can match the static HTML. */
   now?: number;
 }) {
-  const isToday = isEventToday(event.date, event.time, now);
+  // "Today" is judged in the zone the schedule is displayed in, so the badge
+  // agrees with the date on the card.
+  const isToday = isEventToday(event.date, event.time, now, useEventTimeZone());
   const isPast = isPastProp ?? isEventPast(event.date, event.time, now);
   const hasYoutubeRegistrationLink = event.registrationLink?.includes(
     "youtube.com/watch?v=",

@@ -58,12 +58,17 @@ export function getCurrentTime(): number {
  * date in the São Paulo zone keeps the comparison aligned with the event data.
  */
 export function getTodayInSaoPaulo(now: number = Date.now()): string {
+  return getDayInZone(now, EVENT_TIME_ZONE);
+}
+
+/** The calendar day of an instant as 'YYYY-MM-DD' in the given IANA timezone. */
+function getDayInZone(instant: number, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo',
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).formatToParts(new Date(now));
+  }).formatToParts(new Date(instant));
 
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
 
@@ -116,12 +121,23 @@ export function isEventPast(date: string, time?: string, now: number = Date.now(
 }
 
 /**
- * Whether an event is happening today in São Paulo time AND hasn't ended yet.
+ * Whether an event starts today AND hasn't ended yet, where "today" and the
+ * event's day are both taken in `timeZone` (São Paulo by default, the zone the
+ * events are authored in; pass the visitor's zone when the schedule is shown
+ * converted, so the badge agrees with the date on the card).
  * Used to drive the "Acontecendo Hoje!" indicator so it disappears once the
  * event's end time has passed, instead of lasting the whole day.
  */
-export function isEventToday(date: string, time?: string, now: number = Date.now()): boolean {
-  return date === getTodayInSaoPaulo(now) && !isEventPast(date, time, now);
+export function isEventToday(
+  date: string,
+  time?: string,
+  now: number = Date.now(),
+  timeZone: string = EVENT_TIME_ZONE,
+): boolean {
+  return (
+    getDayInZone(getEventStartInstant(date, time), timeZone) === getDayInZone(now, timeZone) &&
+    !isEventPast(date, time, now)
+  );
 }
 
 /**
