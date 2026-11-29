@@ -2,7 +2,7 @@
 title: 'Desenhando um Storage do Objetos como o S3'
 date: '2025-04-07'
 description: 'Artigo baseado no capítulo  25 do Livro System Design Interview. Desenhando um sistema de Object Storage como o s3.'
-topics: ['System Design', 'Clube do Livro']
+topics: ['system-design', 'clube-do-livro']
 authors:
   - name: 'Wilson Gomes'
     link: 'https://github.com/wilsonneto-swe'
