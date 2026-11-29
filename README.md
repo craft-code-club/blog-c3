@@ -120,6 +120,7 @@ Documentação completa de configuração de eventos:
 
 - [docs/events.md](docs/events.md)
 - [Mais exemplos de eventos](docs/examples/event-example.md)
+- [Hora atual sem erro de hidratação](docs/hydration-safe-time.md)
 
 
 ### Roadmaps
