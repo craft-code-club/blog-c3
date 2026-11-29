@@ -1,18 +1,12 @@
 "use client";
 
 import type { Event } from "@/lib/events";
-import {
-  EVENT_TIME_ZONE,
-  formatEventSchedule,
-  getVisitorTimeZone,
-  isEventPast,
-  isEventToday,
-} from "@/lib/date";
-import { useHydrated } from "@/lib/useHydrated";
+import { isEventPast, isEventToday } from "@/lib/date";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
+import EventSchedule from "./EventSchedule";
 import EventTags from "./EventTags";
 
 export default function EventCard({
@@ -29,14 +23,6 @@ export default function EventCard({
   /** Epoch ms used instead of `Date.now()`, so the first client render can match the static HTML. */
   now?: number;
 }) {
-  // First render matches the static HTML (as authored, Brasília); after hydration
-  // it is converted to the visitor's timezone when that differs.
-  const hydrated = useHydrated();
-  const schedule = formatEventSchedule(
-    event.date,
-    event.time,
-    hydrated ? getVisitorTimeZone() : EVENT_TIME_ZONE,
-  );
   const isToday = isEventToday(event.date, event.time, now);
   const isPast = isPastProp ?? isEventPast(event.date, event.time, now);
   const hasYoutubeRegistrationLink = event.registrationLink?.includes(
@@ -101,13 +87,7 @@ export default function EventCard({
       <div className="flex-1 flex flex-col">
         <div className="p-6 flex-grow flex flex-col">
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-3">
-            <time dateTime={`${event.date}T${event.time.split("-")[0]}-03:00`}>
-              {schedule.dateText}
-            </time>
-            <span>•</span>
-            <span>
-              {schedule.timeText} ({schedule.zoneLabel})
-            </span>
+            <EventSchedule date={event.date} time={event.time} />
             <span>•</span>
             <span className="capitalize">{event.type}</span>
             {isToday && (

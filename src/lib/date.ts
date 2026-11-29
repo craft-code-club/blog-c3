@@ -16,10 +16,11 @@ export function formatEventSchedule(
   date: string,
   time: string,
   timeZone: string = EVENT_TIME_ZONE,
+  dateOptions: Intl.DateTimeFormatOptions = {},
 ): { dateText: string; timeText: string; zoneLabel: string } {
   const start = getEventStartInstant(date, time);
 
-  const dateText = new Intl.DateTimeFormat('pt-BR', { timeZone }).format(start);
+  const dateText = new Intl.DateTimeFormat('pt-BR', { ...dateOptions, timeZone }).format(start);
   if (timeZone === EVENT_TIME_ZONE) {
     return { dateText, timeText: time, zoneLabel: 'Brasília' };
   }

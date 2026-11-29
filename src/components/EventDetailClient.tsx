@@ -1,30 +1,29 @@
 'use client';
 
 import type { Event, EventDetail } from '@/lib/events';
-import { isEventToday } from '@/lib/date';
+import { isEventToday, getCurrentTime } from '@/lib/date';
+import { useHydrated } from '@/lib/useHydrated';
 import { DISCORD_PAGE_PATH } from '@/lib/discord';
 import { absoluteUrl } from '@/lib/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import DsaPlatformCallout from "./DsaPlatformCallout";
 import EventCard from "./EventCard";
+import EventSchedule from "./EventSchedule";
 import EventTags from "./EventTags";
 import { getDsaTopicForContent } from '@/lib/dsa-platform';
 
 interface Props {
   event: EventDetail;
   nextEvents: Event[];
+  /** Epoch ms captured at build; keeps the first client render equal to the static HTML. */
+  buildTime: number;
 }
 
-export default function EventDetailClient({ event, nextEvents }: Props) {
-  const formattedDate = new Date(`${event.date.slice(0, 10)}T${event.time.split('-')[0]}-03:00`)
-    .toLocaleDateString('pt-BR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-
-  const isToday = isEventToday(event.date, event.time);
+export default function EventDetailClient({ event, nextEvents, buildTime }: Props) {
+  // Hydrate with the build-time clock, then switch to the real one after hydration
+  const now = useHydrated() ? getCurrentTime() : buildTime;
+  const isToday = isEventToday(event.date, event.time, now);
 
   const dsaTopic = getDsaTopicForContent(event.id);
 
@@ -69,9 +68,7 @@ export default function EventDetailClient({ event, nextEvents }: Props) {
         <div className="p-8">
           <div className="mb-6">
             <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-2">
-              <time dateTime={event.date}>{formattedDate}</time>
-              <span>•</span>
-              <span>{event.time}</span>
+              <EventSchedule date={event.date} time={event.time} longDate />
               <span>•</span>
               <span className="capitalize">{event.type}</span>
               {isToday && (
@@ -236,7 +233,7 @@ export default function EventDetailClient({ event, nextEvents }: Props) {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Próximos Eventos</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {nextEvents.map(nextEvent => (
-              <EventCard key={nextEvent.id} event={nextEvent} isPast={false} />
+              <EventCard key={nextEvent.id} event={nextEvent} isPast={false} now={now} />
             ))}
           </div>
         </div>
