@@ -31,7 +31,7 @@ If it is unclear whether the event belongs to a family ("is this another DDIA ch
 
 ### 3. Fill in the fields one by one
 
-Order: `title`, `description`, `date`, `time`, `location`, `type`, `isLive`, `openSession`, `youtubeTitle`, `banner`, `registrationLink`, `recordingLink`, `postLink`, `excalidrawLink`, `speakers`, `tags`, body. (`sessionLink` only if the user mentions it: it is a private room link.)
+Order: `title`, `description`, `date`, `time`, `location`, `type`, `isLive`, `openSession`, `youtubeTitle`, `banner`, `registrationLink`, `recordingLink`, `postLink`, `excalidrawLink`, `speakers`, `tags`, body. Never ask for or write `sessionLink` (the Zoom/Meet room URL): the repository is public and the frontmatter is copied into `/api/events/future`, so the room URL would be exposed. If the user offers one, explain that and suggest sharing it in the community on the day of the event; the lint rejects it.
 
 **Field already provided:** use it and validate format and limits (title ~60 characters, description ~350 to 400, `YYYY-MM-DD`, `HH:MM-HH:MM`). If it is outside the limits, say so and propose an adjusted version.
 
