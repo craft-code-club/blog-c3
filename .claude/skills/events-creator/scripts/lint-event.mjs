@@ -275,10 +275,12 @@ function compareFamily({ slug, data, body, family, evDir, all, add }) {
   if (peerSlugs.length === 0) return;
 
   // Filename convention inferred from the family: the longest prefix most peers share.
-  // Needs 2+ peers to mean anything; an error only for an established family (3+), else a warning.
+  // Needs 2+ peers to mean anything. Always a dismissible warning: the family is inferred from
+  // the filename itself, so a filename that starts a brand-new series (e.g. book-club-clean-code-...)
+  // looks like a mismatch of a broader family and must stay possible with --allow=family-slug.
   const convention = peerSlugs.length >= 2 ? commonPrefix(peerSlugs) : null;
   if (convention && slug !== convention && !slug.startsWith(`${convention}-`)) {
-    add(peerSlugs.length >= 3 ? 'error' : 'warning', 'family-slug', `Most events in family "${family}" start with "${convention}-" (e.g. ${peerSlugs.find((s) => s.startsWith(`${convention}-`))}); this filename does not.`, `${convention}-<...>`);
+    add('warning', 'family-slug', `Most events in family "${family}" start with "${convention}-" (e.g. ${peerSlugs.find((s) => s.startsWith(`${convention}-`))}); this filename does not. If this is a new series, accept it with --allow=family-slug.`, `${convention}-<...>`);
   }
 
   const peers = peerSlugs.map((s) => {

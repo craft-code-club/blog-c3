@@ -77,8 +77,8 @@ Banners live in `public/events/<file>`. If the user names a banner that does not
 1. Run the script from the repo root:
    `node .claude/skills/events-creator/scripts/lint-event.mjs _content/events/<slug>.md`
    adding `--allow=<codes>` with the family warnings the user already declined.
-2. **Errors** (exit 1): fix them yourself and run again until there are none. They cover a non url-friendly slug, missing required fields, empty fields, unknown fields, `date`/`time` formats, invalid `speakers`/`tags`/links, a body with `#` or `<!-- -->`, and a filename outside the family pattern.
-3. **Warnings**: not blocking, but show them to the user with the suggestion and let them decide (it is the same follow-up as in section 3, caught deterministically). If they accept, apply it and run again.
+2. **Errors** (exit 1): fix them yourself and run again until there are none. They cover a non url-friendly slug, missing required fields, empty fields, unknown fields, malformed YAML, `date`/`time` formats, invalid `speakers`/`tags`/links, `sessionLink`, and a body with `#` or `<!-- -->`.
+3. **Warnings**: not blocking, but show them to the user with the suggestion and let them decide (it is the same follow-up as in section 3, caught deterministically). If they accept, apply it and run again; if they decline, pass the code with `--allow`. This includes `family-slug` (the filename does not follow the family's usual prefix): it is a warning, not an error, because a filename that starts a brand-new series (e.g. `book-club-clean-code-chapter-1`) looks like a mismatch of the broader family. Ask whether it is a new series; if so, accept it with `--allow=family-slug`.
 4. Manual checklist (the script cannot see this):
    - [ ] text in correct Portuguese, with accents, and the description does not repeat the title;
    - [ ] description between ~350 and 400 characters and says what will be learned;
