@@ -17,7 +17,6 @@ Field values (titles, descriptions, examples) are Portuguese because the event c
 | `isLive` | no | `true`/`false` | Automation only (Discord bot): `true` schedules the YouTube live when there is no `recordingLink`. | `true` |
 | `openSession` | no | `true`/`false` | Automation only: `true` publishes the `sessionLink` in Discord notifications for everyone. Omitted = moderators only. | `true` |
 | `youtubeTitle` | no | text | Automation only: title used for the YouTube live (falls back to `title`). | `"Clube do Livro DDIA: Capítulo 8 - Transações - Parte 3"` |
-| `sessionLink` | no | URL | Automation only: room link (Zoom/Meet). | `"https://us02web.zoom.us/j/..."` |
 | `banner` | no | file name | Image in `public/events/`; also the link preview image. | `"book-club-ddia.png"` |
 | `registrationLink` | no | `"{{discord-link}}"` or URL | Participation button. Zoom/Discord: `"{{discord-link}}"`. YouTube live: the live URL. | `"{{discord-link}}"` |
 | `recordingLink` | no | URL | Recording or live (YouTube). Future events do not have it yet. | `"https://www.youtube.com/watch?v=XXXXXXXXXXX"` |
@@ -28,7 +27,11 @@ Field values (titles, descriptions, examples) are Portuguese because the event c
 
 ## Key order in the file
 
-`title, description, date, time, location, type, isLive, openSession, youtubeTitle, sessionLink, banner, registrationLink, recordingLink, postLink, excalidrawLink, speakers, tags`
+`title, description, date, time, location, type, isLive, openSession, youtubeTitle, banner, registrationLink, recordingLink, postLink, excalidrawLink, speakers, tags`
+
+## Never in an event file
+
+`sessionLink` (the Zoom/Meet room URL). `docs/events.md` lists it as an automation field, but the repository is public and the frontmatter is copied into `/api/events/future`, so a private room URL would be exposed. The community shares the room link on the day of the event instead.
 
 ## Optional body (after the second `---`)
 

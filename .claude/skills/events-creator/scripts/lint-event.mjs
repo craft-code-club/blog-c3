@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const SUPPORTED = [
   'title', 'description', 'date', 'time', 'location', 'type',
-  'isLive', 'openSession', 'youtubeTitle', 'sessionLink',
+  'isLive', 'openSession', 'youtubeTitle',
   'banner', 'registrationLink', 'recordingLink', 'postLink', 'excalidrawLink',
   'speakers', 'tags',
 ];
@@ -24,20 +24,36 @@ const RECENT_PEERS = 6;
 
 // ---------- minimal parser for the YAML subset used in events ----------
 
-function scalar(raw) {
+// Malformed syntax is reported through `fail` instead of being turned into a
+// valid-looking value: production parses the same file with gray-matter and a
+// YAML error there breaks the build.
+function scalar(raw, fail = () => {}) {
   let v = raw.trim();
   if (v.startsWith('"')) {
-    const end = v.lastIndexOf('"');
-    return end > 0 ? v.slice(1, end).replace(/\\"/g, '"') : v.slice(1);
+    const m = v.match(/^"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$/);
+    if (!m) { fail(`unterminated or malformed double-quoted string: ${v.slice(0, 60)}`); return v.slice(1); }
+    return m[1].replace(/\\(.)/g, '$1');
   }
   if (v.startsWith("'")) {
-    const end = v.lastIndexOf("'");
-    return end > 0 ? v.slice(1, end) : v.slice(1);
+    const m = v.match(/^'((?:[^']|'')*)'\s*(?:#.*)?$/);
+    if (!m) { fail(`unterminated or malformed single-quoted string: ${v.slice(0, 60)}`); return v.slice(1); }
+    return m[1].replace(/''/g, "'");
   }
   v = v.replace(/\s+#.*$/, '');
+  if (/^[\[{&*!|>%@`]/.test(v) || /:(\s|$)/.test(v)) fail(`unsupported or invalid unquoted value (quote it): ${v}`);
   if (v === 'true') return true;
   if (v === 'false') return false;
   return v;
+}
+
+/** http(s) URL that `new URL` accepts, like the zod check in src/lib/events.ts. */
+function isHttpUrl(v) {
+  try {
+    const u = new URL(v);
+    return (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname !== '';
+  } catch {
+    return false;
+  }
 }
 
 export function splitFile(text) {
@@ -45,30 +61,43 @@ export function splitFile(text) {
   return m ? { fm: m[1], body: m[2] } : null;
 }
 
-export function parseFrontmatter(fm) {
+/** Parses the frontmatter subset; syntax problems are pushed to `errors` as strings. */
+export function parseFrontmatter(fm, errors = []) {
   const data = {};
   const lines = fm.split('\n');
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const at = (msg) => errors.push(`line ${i + 1}: ${msg}`);
     if (!line.trim() || line.trim().startsWith('#')) continue;
     const m = line.match(/^([A-Za-z][A-Za-z0-9_]*):\s*(.*)$/);
-    if (!m) continue;
+    if (!m) { at(`unsupported or malformed syntax: ${line.trim()}`); continue; }
     const [, key, rest] = m;
     if (rest.trim() !== '' && !rest.trim().startsWith('#')) {
-      data[key] = scalar(rest);
+      // A quoted string may continue on the next lines (YAML folds the line breaks into spaces).
+      let text = rest.trim();
+      const quote = text[0];
+      const closed = (t) => (quote === '"' ? /^"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$/ : /^'((?:[^']|'')*)'\s*(?:#.*)?$/).test(t);
+      if ((quote === '"' || quote === "'") && !closed(text)) {
+        let j = i;
+        while (j + 1 < lines.length && !closed(text)) text += ` ${lines[++j].trim()}`;
+        if (closed(text)) i = j;
+      }
+      data[key] = scalar(text, at);
       continue;
     }
     const items = [];
     while (i + 1 < lines.length && /^\s+(-|\S)/.test(lines[i + 1])) {
       const item = lines[++i];
+      const atItem = (msg) => errors.push(`line ${i + 1}: ${msg}`);
       const li = item.match(/^\s+-\s*(.*)$/);
       if (li) {
         const kv = li[1].match(/^([A-Za-z]+):\s*(.*)$/);
-        items.push(kv ? { [kv[1]]: scalar(kv[2]) } : scalar(li[1]));
+        items.push(kv ? { [kv[1]]: scalar(kv[2], atItem) } : scalar(li[1], atItem));
       } else {
         const kv = item.trim().match(/^([A-Za-z]+):\s*(.*)$/);
         const last = items[items.length - 1];
-        if (kv && last && typeof last === 'object') last[kv[1]] = scalar(kv[2]);
+        if (kv && last && typeof last === 'object') last[kv[1]] = scalar(kv[2], atItem);
+        else atItem(`unsupported or malformed syntax: ${item.trim()}`);
       }
     }
     data[key] = items;
@@ -136,13 +165,18 @@ export function lintEvent(file, { allow = [] } = {}) {
     add('error', 'frontmatter', 'Frontmatter missing: the file must start with --- and close it with ---.');
     return { slug, family: null, issues: finish(issues, allow) };
   }
-  const data = parseFrontmatter(parts.fm);
+  const yamlErrors = [];
+  const data = parseFrontmatter(parts.fm, yamlErrors);
   const body = parts.body.trim();
+  for (const e of yamlErrors) add('error', 'yaml-syntax', `Invalid frontmatter YAML (it would break the build): ${e}.`);
 
-  // campos
+  // fields
+  if ('sessionLink' in data) {
+    add('error', 'session-link', 'Do not put sessionLink in an event file: the repository is public and the frontmatter is copied into /api/events/future, so the room URL would be exposed. Share the room link in the community on the day of the event instead.');
+  }
   for (const f of REQUIRED) if (!(f in data)) add('error', `missing-${f}`, `Required field missing: ${f}.`);
   for (const [k, v] of Object.entries(data)) {
-    if (!SUPPORTED.includes(k)) add('error', `unknown-${k}`, `Unknown field: ${k}.`);
+    if (!SUPPORTED.includes(k) && k !== 'sessionLink') add('error', `unknown-${k}`, `Unknown field: ${k}.`);
     if (v === '' || (Array.isArray(v) && v.length === 0)) {
       add('error', `empty-${k}`, `${k} is empty: if there is no value, the field must not appear in the file.`);
     }
@@ -168,22 +202,30 @@ export function lintEvent(file, { allow = [] } = {}) {
   }
 
   // links
-  for (const k of ['registrationLink', 'recordingLink', 'postLink', 'excalidrawLink', 'sessionLink']) {
+  for (const k of ['registrationLink', 'recordingLink', 'postLink', 'excalidrawLink']) {
+    if (!(k in data)) continue;
     const v = data[k];
-    if (typeof v !== 'string' || v === '') continue;
+    if (typeof v !== 'string') {
+      add('error', `link-${k}`, `${k} must be a quoted URL string (got: ${JSON.stringify(v)}).`);
+      continue;
+    }
+    if (v === '') continue; // already reported as empty
     if (k === 'registrationLink' && v.includes('{{')) {
       if (v !== '{{discord-link}}') add('error', 'discord-token', `registrationLink has an invalid token: use exactly "{{discord-link}}".`);
-    } else if (!/^https?:\/\/\S+$/.test(v)) {
-      add('error', `link-${k}`, `${k} must be an http(s) URL (got: ${v}).`);
+    } else if (!isHttpUrl(v)) {
+      add('error', `link-${k}`, `${k} must be a valid http(s) URL (got: ${v}).`);
     }
   }
 
   // speakers e tags
   if (Array.isArray(data.speakers)) {
     data.speakers.forEach((s, i) => {
-      if (typeof s === 'string') return;
-      if (!s || typeof s.name !== 'string' || !s.name) add('error', 'speakers', `speakers[${i}] needs a name.`);
-      else if (s.link !== undefined && !/^https?:\/\/\S+$/.test(s.link)) add('error', 'speakers', `speakers[${i}].link must start with http:// or https:// (it breaks the build).`);
+      if (typeof s === 'string') {
+        if (!s.trim()) add('error', 'speakers', `speakers[${i}] is an empty name (it breaks the build).`);
+        return;
+      }
+      if (!s || typeof s.name !== 'string' || !s.name.trim()) add('error', 'speakers', `speakers[${i}] needs a non-empty name.`);
+      else if (s.link !== undefined && (typeof s.link !== 'string' || !isHttpUrl(s.link))) add('error', 'speakers', `speakers[${i}].link must be a valid http(s) URL (it breaks the build).`);
     });
   } else if ('speakers' in data && data.speakers !== '') {
     add('error', 'speakers', 'speakers must be a list.');
@@ -250,7 +292,7 @@ function compareFamily({ slug, data, body, family, evDir, all, add }) {
     add('warning', 'family-part-naming', `The ${ctx} names parts differently (-part<N> vs -parte<N>).`);
   }
   for (const f of SUPPORTED) {
-    if (NOT_YET.has(f) || f === 'sessionLink') continue;
+    if (NOT_YET.has(f)) continue;
     const have = peers.filter((p) => f in p.data).length;
     if (!(f in data) && have / n >= 0.6) {
       add('warning', `family-missing-${f}`, `The ${ctx} uses "${f}" (${have}/${n}) and this event does not.`, exampleOf(peers, f));
@@ -308,7 +350,8 @@ if (process.argv[1]?.endsWith('lint-event.mjs')) {
     const evDir = path.join(process.cwd(), '_content', 'events');
     const all = fs.readdirSync(evDir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
     const family = familyOf(candidate, all.includes(candidate) ? all : [...all, candidate]);
-    const peers = family ? all.filter((s) => s !== candidate && s.startsWith(`${family}-`)) : [];
+    // Same selection as compareFamily: the event named exactly like the family counts too.
+    const peers = family ? all.filter((s) => s !== candidate && (s === family || s.startsWith(`${family}-`))) : [];
     const dated = peers.map((s) => ({ s, d: /^date:\s*"?([\d-]+)/m.exec(fs.readFileSync(path.join(evDir, `${s}.md`), 'utf8'))?.[1] ?? '' }))
       .sort((a, b) => b.d.localeCompare(a.d));
     console.log(JSON.stringify({
