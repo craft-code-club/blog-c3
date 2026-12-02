@@ -2,7 +2,7 @@
 title: 'Backtracking'
 date: '2025-05-25'
 description: 'Backtracking é uma técnica de resolução de problemas que explora todas as soluções possíveis para encontrar a solução correta.'
-topics: ['Algoritmos', 'Backtracking']
+topics: ['algoritmos', 'backtracking']
 authors:
   - name: 'Giovanny Massuia'
     link: 'https://github.com/giovannymassuia'
