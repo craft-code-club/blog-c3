@@ -1,7 +1,7 @@
 ---
-title: 'Grafos: MST'
+title: "Árvore Geradora Mínima (MST): Kruskal e Prim"
 date: '2025-05-15'
-description: "Descubra como encontrar a Minimum Spanning Tree em grafos conexos e ponderados, entenda suas aplicações em otimização de redes e aprenda os algoritmos de Kruskal e Prim para construí-la de forma eficiente."
+description: "Árvore Geradora Mínima (MST) em grafos conexos e ponderados: veja as aplicações em redes e como construí-la com os algoritmos de Kruskal e Prim."
 topics: ['Algoritmos', 'Grafos']
 authors:
   - name: 'Nelson Nobre'

@@ -1,7 +1,7 @@
 ---
 title: "Escala destrói sonhos: o Capítulo 2 de DDIA (Parte 2)"
 date: "2026-07-06"
-description: "Notas do terceiro encontro do Clube do Livro da comunidade Craft Code Club sobre Designing Data-Intensive Applications (2ª edição): o fecho do Capítulo 2 com confiabilidade (fault vs. failure, tolerância a falhas, SPOF, chaos engineering), o fator humano, escalabilidade (vertical vs. horizontal, shared-nothing, o gargalo que só muda de lugar) e manutenibilidade (simplicidade, complexidade acidental, padrões e evolvability)."
+description: "DDIA Capítulo 2 (Parte 2): confiabilidade, tolerância a falhas, escalabilidade e manutenibilidade. Notas do Clube do Livro da Craft Code Club."
 topics: ["System Design", "Clube do Livro"]
 keywords:
   [

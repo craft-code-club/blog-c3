@@ -1,7 +1,7 @@
 ---
-title: 'Livros Essenciais sobre Domain-Driven Design (DDD)'
+title: "Livros sobre Domain-Driven Design (DDD): lista essencial"
 date: '2025-04-12'
-description: 'Lista comentada de livros fundamentais para aprender e aplicar Domain-Driven Design em projetos de software.'
+description: "Livros sobre Domain-Driven Design (DDD): lista comentada das obras fundamentais para aprender e aplicar DDD em projetos de software no dia a dia."
 topics: [ 'Domain-Driven Design' ]
 authors:
   - name: 'Wilson Gomes'

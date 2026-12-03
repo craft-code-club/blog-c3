@@ -1,7 +1,7 @@
 ---
-title: 'Desafios no Design de um Agregador de Eventos de Clicks em Ads'
+title: "Agregador de cliques em anúncios: System Design de Ads"
 date: '2025-01-21'
-description: 'Artigo baseado em nossa discussão do Cápitulo 22 do Livro System Design Interview. Desenhando um sistema de Ad Click Event Aggregation'
+description: "Agregador de eventos de cliques em anúncios: como desenhar o sistema de Ad Click Event Aggregation, com base no capítulo 22 de System Design Interview."
 topics: ['System Design', 'Clube do Livro']
 ---
 

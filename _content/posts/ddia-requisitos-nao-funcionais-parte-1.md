@@ -1,7 +1,7 @@
 ---
-title: "Os requisitos que o negócio não pede: o Capítulo 2 de DDIA (Parte 1)"
+title: "Requisitos que o negócio não pede: Capítulo 2 de DDIA (Parte 1)"
 date: "2026-06-29"
-description: "Notas do segundo encontro do Clube do Livro da Craft Code Club sobre Designing Data-Intensive Applications (2ª edição): requisitos não funcionais, o estudo de caso da rede social, fan-out, views materializadas, performance (response time vs. throughput), percentis, SLO/SLA e o começo da conversa sobre confiabilidade."
+description: "DDIA Capítulo 2 (Parte 1): requisitos não funcionais, fan-out, views materializadas, percentis, SLO/SLA e a abertura da conversa sobre confiabilidade."
 topics: ["System Design", "Clube do Livro"]
 keywords:
   [
