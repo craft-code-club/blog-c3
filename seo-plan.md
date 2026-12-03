@@ -327,7 +327,7 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   no Server Component. **Pré-requisito:** preencher os `authors` vazios nos 3 posts
   (ddia-requisitos…, ddia-trade-offs…, sd-ad-click…).
   _Onde: `posts/[id]/page.tsx`, `layout.tsx`, `events/[id]/page.tsx` + 3 posts._
-- [ ] **SEO-P0-03** ([#826](https://github.com/craft-code-club/blog-c3/issues/826)) — og:image em 3 fases: **(a)** imagem padrão 1200×630 como fallback
+- [ ] **SEO-P0-03** (fases (a)+(b) no PR #1141; fase (c) em [#1143](https://github.com/craft-code-club/blog-c3/issues/1143); marcar `[x]` com a data do merge do #1141) ([#826](https://github.com/craft-code-club/blog-c3/issues/826)) — og:image em 3 fases: **(a)** imagem padrão 1200×630 como fallback
   explícito em cada `generateMetadata` (o merge de metadata do Next é raso — definir só no
   layout não propaga); **(b)** campo `image` opcional no frontmatter como override manual
   + ligar o `banner` dos eventos (1280×720) no `openGraph.images`; **(c)** geração

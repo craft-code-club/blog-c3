@@ -17,6 +17,8 @@ export type BlogPost = {
   topics: Topic[];
   keywords?: string[];
   contentHtml: string;
+  /** Override manual da imagem social (og:image), caminho em `public/`. */
+  image?: string;
   authors?: Array<{
     name: string;
     link?: string;
@@ -112,6 +114,7 @@ export async function getPostData(id: string): Promise<BlogPost> {
     topics: mountTopics(data.topics, topicsMetadata),
     keywords: Array.isArray(data.keywords) ? data.keywords : [],
     authors: data.authors,
+    image: data.image,
   };
 }
 

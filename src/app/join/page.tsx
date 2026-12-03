@@ -1,5 +1,5 @@
 import { DISCORD_INVITE_URL } from "@/lib/discord";
-import { OG_DEFAULTS } from "@/lib/seo";
+import { OG_DEFAULTS, ogImages } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: {
     ...OG_DEFAULTS,
-    images: ["/logo.png"],
+    images: ogImages(),
   },
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Heart } from "lucide-react";
 import SupporterCard from "@/components/SupporterCard";
-import { OG_DEFAULTS } from "@/lib/seo";
+import { OG_DEFAULTS, ogImages } from "@/lib/seo";
 import { APOIA_URL, fetchSupporters } from "./supporters";
 
 const TITLE = "Apoiar a comunidade";
@@ -11,7 +11,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { ...OG_DEFAULTS, images: ["/logo.png"] },
+  openGraph: { ...OG_DEFAULTS, images: ogImages() },
 };
 
 // Página estática: a lista de apoiadores é buscada na APOIA.se no build.

@@ -1,7 +1,7 @@
 import BookClubEventsClient from "@/components/BookClubEventsClient";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { getEventsByTags } from "@/lib/events";
-import { OG_DEFAULTS } from "@/lib/seo";
+import { OG_DEFAULTS, ogImages } from "@/lib/seo";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     ...OG_DEFAULTS,
     description:
       'Leitura guiada da 2ª edição de "Designing Data-Intensive Applications" (DDIA). Um encontro por capítulo, em ritmo quinzenal.',
-    images: ["/assets/book-club-ddia.png"],
+    images: ogImages("/assets/book-club-ddia.png"),
   },
 };
 
