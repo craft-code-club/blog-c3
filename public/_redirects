@@ -5,3 +5,4 @@
 /events/past    /events/past/1    301
 /roadmap/*      https://dsa.craftcodeclub.io/roadmap/    301
 /topics/:topic/page/1    /topics/:topic    301
+/book-club/designing-data-intensive-applications    /book-clubs/designing-data-intensive-applications    301
