@@ -1,3 +1,4 @@
+import EventSchedule from '@/components/EventSchedule';
 import type { Event } from '@/lib/events';
 import { getEvents, getPaginatedPastEvents } from '@/lib/events';
 import { Metadata } from 'next';
@@ -34,9 +35,7 @@ function EventCard({ event }: { event: Event }) {
     <article className="flex flex-col h-full rounded-lg shadow-sm border overflow-hidden transition-all hover:shadow-lg bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:ring-2 hover:ring-blue-500 dark:hover:ring-blue-400 hover:border-blue-200 dark:hover:border-blue-800">
       <div className="p-6 flex-grow flex flex-col">
         <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-3">
-          <time dateTime={event.date}>{new Date(event.date).toLocaleDateString('pt-BR')}</time>
-          <span>•</span>
-          <span>{event.time}</span>
+          <EventSchedule date={event.date} time={event.time} />
           <span>•</span>
           <span className="capitalize">{event.type}</span>
         </div>

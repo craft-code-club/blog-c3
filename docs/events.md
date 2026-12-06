@@ -72,9 +72,18 @@ Padroes usados no projeto:
 - Lives: `live-<titulo>.md`
 - Outros: `<titulo>.md`
 
+- Deep dives: `deep-dive-<titulo>.md`
+- Roundtables: `roundtable-<titulo>.md`
+
+Regras do nome:
+
+- Url-friendly: so minusculas, numeros e hifens, sem acentos, espacos ou `_` (o nome vira a URL publica).
+- Eventos da mesma familia comecam pelo mesmo prefixo (ex.: `book-club-ddia-chapter-1`, `book-club-ddia-chapter-6`, `book-club-ddia-chapter-7-part1`) e seguem os mesmos campos e valores habituais.
+- A skill `events-creator` valida tudo isto: `node .claude/skills/events-creator/scripts/lint-event.mjs _content/events/<slug>.md`.
+
 Exemplo real:
 
-- `book-club-ddia-chapter-2.md`
+- `book-club-ddia-chapter-2-part1.md`
 
 Como e usado:
 

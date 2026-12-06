@@ -2,7 +2,7 @@
 title: 'Grafos: MST'
 date: '2025-05-15'
 description: "Descubra como encontrar a Minimum Spanning Tree em grafos conexos e ponderados, entenda suas aplicações em otimização de redes e aprenda os algoritmos de Kruskal e Prim para construí-la de forma eficiente."
-topics: ['Algoritmos', 'Grafos']
+topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'

@@ -395,11 +395,11 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   gravações do YouTube (regra permanente no guia `SEO-P1-04`) e republicar posts
   selecionados em dev.to/TabNews com `canonical_url`. Links do YouTube são nofollow — o
   valor é tráfego referral, descoberta e menção de marca.
-- [ ] **SEO-P1-12** ([#842](https://github.com/craft-code-club/blog-c3/issues/842)) — Registro de tópicos obrigatório com referência por **slug** nos
+- [x] **SEO-P1-12** ([#842](https://github.com/craft-code-club/blog-c3/issues/842)) — Registro de tópicos obrigatório com referência por **slug** nos
   posts (`topics: ['algoritmos', 'grafos']`) — mesmo padrão do registro de autores:
   `mountTopics` deixa de auto-criar tópico sem registro; migração one-shot dos 14 posts
   com slugs atuais preservados (URLs `/topics/<slug>` não mudam). Habilita a validação de
-  tópicos no CI (`SEO-P1-03`) e mata o tag sprawl. Spec na seção 3.
+  tópicos no CI (`SEO-P1-03`) e mata o tag sprawl. Spec na seção 3. — concluído em 2026-11-29
 - [ ] **SEO-P1-13** (sem issue própria; nasceu da criação de `dsa.craftcodeclub.io`):
   Separação do roadmap DSA: rota `/roadmap/dsa` removida do build e **301 permanente**
   para `dsa.craftcodeclub.io/roadmap/` no `public/_redirects` (o equivalente direto da
