@@ -1,3 +1,53 @@
+/** Timezone event dates and times are authored in. */
+export const EVENT_TIME_ZONE = 'America/Sao_Paulo';
+
+/** The visitor's IANA timezone. Browser-only value: do not use it in the first render. */
+export function getVisitorTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+/**
+ * Date and time range of an event as text. In `EVENT_TIME_ZONE` (the default) the
+ * time is the string exactly as authored and labelled "Brasília"; in any other
+ * zone both are converted from the event's instants and labelled with the
+ * zone's short name (e.g. "GMT+1").
+ */
+export function formatEventSchedule(
+  date: string,
+  time: string,
+  timeZone: string = EVENT_TIME_ZONE,
+  dateOptions: Intl.DateTimeFormatOptions = {},
+): { dateText: string; timeText: string; zoneLabel: string } {
+  const start = getEventStartInstant(date, time);
+
+  const dateText = new Intl.DateTimeFormat('pt-BR', { ...dateOptions, timeZone }).format(start);
+  if (timeZone === EVENT_TIME_ZONE) {
+    return { dateText, timeText: time, zoneLabel: 'Brasília' };
+  }
+
+  const clock = new Intl.DateTimeFormat('pt-BR', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
+  const zoneLabel =
+    new Intl.DateTimeFormat('pt-BR', { timeZone, timeZoneName: 'short' })
+      .formatToParts(start)
+      .find((p) => p.type === 'timeZoneName')?.value ?? timeZone;
+
+  return {
+    dateText,
+    timeText: `${clock.format(start)}-${clock.format(getEventEndInstant(date, time))}`,
+    zoneLabel,
+  };
+}
+
+/** Current instant (epoch ms). Single entry point for "now" in render code. */
+export function getCurrentTime(): number {
+  return Date.now();
+}
+
 /**
  * Returns today's date as 'YYYY-MM-DD' in the America/Sao_Paulo timezone.
  *
@@ -7,13 +57,18 @@
  * ~21:00 BRT — prematurely classifying same-day events as past. Computing the
  * date in the São Paulo zone keeps the comparison aligned with the event data.
  */
-export function getTodayInSaoPaulo(): string {
+export function getTodayInSaoPaulo(now: number = Date.now()): string {
+  return getDayInZone(now, EVENT_TIME_ZONE);
+}
+
+/** The calendar day of an instant as 'YYYY-MM-DD' in the given IANA timezone. */
+function getDayInZone(instant: number, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo',
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).formatToParts(new Date());
+  }).formatToParts(new Date(instant));
 
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
 
@@ -61,17 +116,28 @@ function getEventEndInstant(date: string, time?: string): number {
  * date) against the current instant. `Date.now()` is an absolute epoch value,
  * so this comparison is correct regardless of the server's local timezone.
  */
-export function isEventPast(date: string, time?: string): boolean {
-  return getEventEndInstant(date, time) < Date.now();
+export function isEventPast(date: string, time?: string, now: number = Date.now()): boolean {
+  return getEventEndInstant(date, time) < now;
 }
 
 /**
- * Whether an event is happening today in São Paulo time AND hasn't ended yet.
+ * Whether an event starts today AND hasn't ended yet, where "today" and the
+ * event's day are both taken in `timeZone` (São Paulo by default, the zone the
+ * events are authored in; pass the visitor's zone when the schedule is shown
+ * converted, so the badge agrees with the date on the card).
  * Used to drive the "Acontecendo Hoje!" indicator so it disappears once the
  * event's end time has passed, instead of lasting the whole day.
  */
-export function isEventToday(date: string, time?: string): boolean {
-  return date === getTodayInSaoPaulo() && !isEventPast(date, time);
+export function isEventToday(
+  date: string,
+  time?: string,
+  now: number = Date.now(),
+  timeZone: string = EVENT_TIME_ZONE,
+): boolean {
+  return (
+    getDayInZone(getEventStartInstant(date, time), timeZone) === getDayInZone(now, timeZone) &&
+    !isEventPast(date, time, now)
+  );
 }
 
 /**
