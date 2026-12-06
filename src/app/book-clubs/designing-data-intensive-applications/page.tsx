@@ -1,4 +1,5 @@
 import BookClubEventsClient from "@/components/BookClubEventsClient";
+import { getCurrentTime } from "@/lib/date";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { getEventsByTags } from "@/lib/events";
 import { OG_DEFAULTS, ogImages } from "@/lib/seo";
@@ -209,7 +210,7 @@ export default async function BookClubPage() {
         </section>
 
         {/* Encontros */}
-        <BookClubEventsClient events={events} />
+        <BookClubEventsClient events={events} buildTime={getCurrentTime()} />
       </div>
     </div>
   );

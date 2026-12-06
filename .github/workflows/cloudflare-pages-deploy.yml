@@ -89,6 +89,20 @@ jobs:
         name: ${{ env.ARTIFACT_NAME }}
         path: ./out
 
+    # Needed by IndexNow to diff against the new build; absent on first deploy.
+    - name: Snapshot live sitemap
+      if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      run: curl -fsS --max-time 30 https://craftcodeclub.io/sitemap.xml -o live-sitemap.xml || true
+
+    # Posts/events edited in this push (the sitemap lastmod is the publish date).
+    # Empty on workflow_dispatch/new branches, where there is no previous commit.
+    - name: List changed content
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      env:
+        BEFORE: ${{ github.event.before }}
+      run: |
+        git fetch --no-tags --depth=1 origin "$BEFORE" || true
+        git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- _content/posts _content/events > changed-content.txt || true
     - name: Deploy
       id: deploy
       if: github.event.pull_request.head.repo.fork == false
@@ -98,6 +112,11 @@ jobs:
         accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         command: pages deploy out --project-name=blog-c3 --branch ${{ github.ref_name }}
         gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Notify IndexNow
+      if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.deploy.outcome == 'success'
+      continue-on-error: true
+      run: node scripts/indexnow.mjs
 
     - name: Add Preview Url in PR Comment
       uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5

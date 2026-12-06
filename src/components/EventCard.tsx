@@ -6,6 +6,8 @@ import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
+import { useEventTimeZone } from "@/lib/useHydrated";
+import EventSchedule from "./EventSchedule";
 import EventTags from "./EventTags";
 
 export default function EventCard({
@@ -13,14 +15,19 @@ export default function EventCard({
   isPast: isPastProp,
   compact = false,
   featured = false,
+  now,
 }: {
   event: Event;
   isPast?: boolean;
   compact?: boolean;
   featured?: boolean;
+  /** Epoch ms used instead of `Date.now()`, so the first client render can match the static HTML. */
+  now?: number;
 }) {
-  const isToday = isEventToday(event.date, event.time);
-  const isPast = isPastProp ?? isEventPast(event.date, event.time);
+  // "Today" is judged in the zone the schedule is displayed in, so the badge
+  // agrees with the date on the card.
+  const isToday = isEventToday(event.date, event.time, now, useEventTimeZone());
+  const isPast = isPastProp ?? isEventPast(event.date, event.time, now);
   const hasYoutubeRegistrationLink = event.registrationLink?.includes(
     "youtube.com/watch?v=",
   );
@@ -83,13 +90,7 @@ export default function EventCard({
       <div className="flex-1 flex flex-col">
         <div className="p-6 flex-grow flex flex-col">
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-3">
-            <time dateTime={`${event.date}T${event.time.split("-")[0]}-03:00`}>
-              {new Date(
-                `${event.date}T${event.time.split("-")[0]}-03:00`,
-              ).toLocaleDateString("pt-BR")}
-            </time>
-            <span>•</span>
-            <span>{event.time}</span>
+            <EventSchedule date={event.date} time={event.time} />
             <span>•</span>
             <span className="capitalize">{event.type}</span>
             {isToday && (

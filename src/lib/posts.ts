@@ -46,7 +46,7 @@ export function getSortedPostsData(): Omit<BlogPost, 'contentHtml'>[] {
       title: data.title,
       date: data.date,
       description: data.description,
-      topics: mountTopics(data.topics, topicsMetadata),
+      topics: mountTopics(id, data.topics, topicsMetadata),
       keywords: Array.isArray(data.keywords) ? data.keywords : data.keywords ? [data.keywords] : [],
     };
   });
@@ -111,29 +111,18 @@ export async function getPostData(id: string): Promise<BlogPost> {
     title: data.title,
     date: data.date,
     description: data.description,
-    topics: mountTopics(data.topics, topicsMetadata),
+    topics: mountTopics(id, data.topics, topicsMetadata),
     keywords: Array.isArray(data.keywords) ? data.keywords : [],
     authors: data.authors,
     image: data.image,
   };
 }
 
-export function getPostsTopics(): Topic[] {
-  const seenSlugs = new Set<string>();
-  return getSortedPostsData().reduce((topics, post) => {
-    post.topics.forEach(topic => {
-      if (seenSlugs.has(topic.slug)) return;
-      topics.push(topic);
-      seenSlugs.add(topic.slug);
-    });
-    return topics;
-  }, [] as Topic[]);
-}
-
-function mountTopics(topics: string[], topicsMetadata: Record<string, Topic>): Topic[] {
-  return topics.map(topic => {
-    const newTopic = new Topic(topic);
-    const topicMetadata = topicsMetadata[newTopic.key];
-    return topicMetadata ?? newTopic;
+function mountTopics(postId: string, slugs: string[], topicsMetadata: Record<string, Topic>): Topic[] {
+  return slugs.map(slug => {
+    if (!Object.hasOwn(topicsMetadata, slug)) {
+      throw new Error(`Post "${postId}": topic "${slug}" is not registered. Create _content/tags/${slug}.md`);
+    }
+    return topicsMetadata[slug];
   });
 }
