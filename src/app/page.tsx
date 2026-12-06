@@ -2,6 +2,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import TopicTags from "@/components/TopicTags";
 import UpcomingEventsHome from "@/components/UpcomingEventsHome";
 import JsonLd from "@/components/JsonLd";
+import { getCurrentTime } from "@/lib/date";
 import { getEvents } from "@/lib/events";
 import { DISCORD_PAGE_PATH } from "@/lib/discord";
 import { DSA_PLATFORM_URL } from "@/lib/dsa-platform";
@@ -50,7 +51,7 @@ export default function Home() {
       </div>
 
       {/* Próximos Eventos */}
-      <UpcomingEventsHome events={upcoming} limit={2} />
+      <UpcomingEventsHome events={upcoming} limit={2} buildTime={getCurrentTime()} />
 
       {/* Featured Topics */}
       <div className="py-12 bg-white dark:bg-gray-800">
