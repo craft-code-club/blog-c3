@@ -37,6 +37,8 @@ export interface Event {
   location: string;
   type: string;
   banner?: string;
+  /** Override manual da imagem social (og:image); vence o `banner`. */
+  image?: string;
   registrationLink?: string;
   recordingLink?: string;
   postLink?: string;

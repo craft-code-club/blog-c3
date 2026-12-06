@@ -6,7 +6,7 @@ import { FocusModeProvider } from '@/components/FocusModeContext';
 import AuthorAvatar from '@/components/AuthorAvatar';
 import DsaPlatformCallout from '@/components/DsaPlatformCallout';
 import { getDsaTopicForContent } from '@/lib/dsa-platform';
-import { buildKeywords, DEFAULT_POST_KEYWORDS, OG_DEFAULTS } from '@/lib/seo';
+import { buildKeywords, DEFAULT_POST_KEYWORDS, OG_DEFAULTS, ogImages } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       authors: post.authors?.map(author => author.name) || [],
       tags: post.topics.map(topic => topic.name),
+      images: ogImages(post.image),
     },
   };
 }

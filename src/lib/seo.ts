@@ -1,3 +1,9 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { imageSize } from 'image-size';
+
+type OGImage = { url: string; width?: number; height?: number };
+
 /**
  * Defaults de Open Graph do site. O merge de metadata do Next é raso por campo:
  * uma página que declara o próprio `openGraph` descarta por inteiro o do layout,
@@ -49,4 +55,31 @@ export function buildKeywords(specific: string[], defaults: string[]): string[] 
   }
 
   return result;
+}
+
+/** Imagem social padrão do site (1200×630), usada quando a página não tem a sua. */
+export const DEFAULT_OG_IMAGE = '/og-default.png';
+
+/**
+ * Resolve a imagem social de uma página: o primeiro candidato definido
+ * (`image` do frontmatter, `banner` de evento...) ou, na falta, a padrão.
+ * Caminhos locais são lidos de `public/` para emitir `og:image:width/height`,
+ * que fazem o preview aparecer já no primeiro compartilhamento.
+ *
+ * Como o merge de metadata do Next é raso, toda página com `openGraph` próprio
+ * precisa passar por aqui; o layout só cobre as que não declaram o seu.
+ */
+export function ogImages(...candidates: (string | undefined)[]): OGImage[] {
+  const src = candidates.find((candidate) => candidate?.trim()) ?? DEFAULT_OG_IMAGE;
+  if (/^https?:\/\//i.test(src)) return [{ url: src }];
+
+  const url = src.startsWith('/') ? src : `/${src}`;
+  const { width, height } = imageSize(fs.readFileSync(path.join(process.cwd(), 'public', url)));
+  return [{ url, width, height }];
+}
+
+/** Resolve o `banner` de um evento (nome de arquivo em `public/events/`) para um caminho de imagem. */
+export function eventBannerPath(banner?: string): string | undefined {
+  if (!banner) return undefined;
+  return /^(https?:\/\/|\/)/.test(banner) ? banner : `/events/${banner}`;
 }

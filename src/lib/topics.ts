@@ -1,4 +1,3 @@
-import { getPostsTopics } from './posts';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -37,20 +36,8 @@ export function getTopicsMetadataAsDictionary(): Record<string, Topic> {
   }, {} as Record<string, Topic>);
 }
 
-function getAllTopicsFromMetadataAndPostsAsDictionary(): Record<string, Topic> {
-  const topics = getTopicsMetadataAsDictionary();
-  const topicsFromPosts = getPostsTopics();
-
-  topicsFromPosts.forEach(topic => {
-    if (!topics[topic.key]) {
-      topics[topic.key] = topic;
-    }
-  });
-  return topics;
-}
-
 export function getSortedTopicList(): Topic[] {
-  const topics = getAllTopicsFromMetadataAndPostsAsDictionary();
+  const topics = getTopicsMetadataAsDictionary();
   const topicsList = Object.values(topics);
   const sortedTopicsList = sortTopics(topicsList);
   return sortedTopicsList;
@@ -62,8 +49,7 @@ export function getFeaturedTopicsSorted(): Topic[] {
 }
 
 export function getTopicBySlug(slug: string): Topic {
-  const topics = getAllTopicsFromMetadataAndPostsAsDictionary();
-  return topics[slug.toLowerCase()];
+  return getTopicsMetadataAsDictionary()[slug.toLowerCase()];
 }
 
 function sortTopics(topics: Topic[]) {

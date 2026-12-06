@@ -327,7 +327,7 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   no Server Component. **Pré-requisito:** preencher os `authors` vazios nos 3 posts
   (ddia-requisitos…, ddia-trade-offs…, sd-ad-click…).
   _Onde: `posts/[id]/page.tsx`, `layout.tsx`, `events/[id]/page.tsx` + 3 posts._
-- [ ] **SEO-P0-03** ([#826](https://github.com/craft-code-club/blog-c3/issues/826)) — og:image em 3 fases: **(a)** imagem padrão 1200×630 como fallback
+- [ ] **SEO-P0-03** (fases (a)+(b) no PR #1141; fase (c) em [#1143](https://github.com/craft-code-club/blog-c3/issues/1143); marcar `[x]` com a data do merge do #1141) ([#826](https://github.com/craft-code-club/blog-c3/issues/826)) — og:image em 3 fases: **(a)** imagem padrão 1200×630 como fallback
   explícito em cada `generateMetadata` (o merge de metadata do Next é raso — definir só no
   layout não propaga); **(b)** campo `image` opcional no frontmatter como override manual
   + ligar o `banner` dos eventos (1280×720) no `openGraph.images`; **(c)** geração
@@ -349,6 +349,9 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   (importa do GSC), configuração de AI crawlers no Cloudflare, indexação de `*.pages.dev`,
   e URLs do blog anterior (v1): 404s e backlinks antigos no GSC → 301 no `_redirects`.
   _Onde: painéis GSC/Bing/Cloudflare._
+  _Parcial em 29/11/2026: sondagem por curl em `docs/seo-baseline/2026-11/README.md`
+  (AI crawlers 200; `*.pages.dev` e `www` sem noindex/redirect → SEO-P1-02); 301 do
+  book-club adicionado ao `_redirects`. Passos de painel (GSC/Bing/Cloudflare) pendentes do dono._
 - [ ] **SEO-P0-07** ([#830](https://github.com/craft-code-club/blog-c3/issues/830)) — Criar a skill de validação de SEO (`.claude/skills/seo-check`):
   obrigatória antes de publicar post, evento ou página nova; ajusta a avaliação ao tipo de
   conteúdo (post: título 30–65, description 120–165, headings a partir de `##`, alt text,
@@ -392,11 +395,11 @@ padrão desde jul/2025** — verificar o painel; RSS ajuda descoberta de conteú
   gravações do YouTube (regra permanente no guia `SEO-P1-04`) e republicar posts
   selecionados em dev.to/TabNews com `canonical_url`. Links do YouTube são nofollow — o
   valor é tráfego referral, descoberta e menção de marca.
-- [ ] **SEO-P1-12** ([#842](https://github.com/craft-code-club/blog-c3/issues/842)) — Registro de tópicos obrigatório com referência por **slug** nos
+- [x] **SEO-P1-12** ([#842](https://github.com/craft-code-club/blog-c3/issues/842)) — Registro de tópicos obrigatório com referência por **slug** nos
   posts (`topics: ['algoritmos', 'grafos']`) — mesmo padrão do registro de autores:
   `mountTopics` deixa de auto-criar tópico sem registro; migração one-shot dos 14 posts
   com slugs atuais preservados (URLs `/topics/<slug>` não mudam). Habilita a validação de
-  tópicos no CI (`SEO-P1-03`) e mata o tag sprawl. Spec na seção 3.
+  tópicos no CI (`SEO-P1-03`) e mata o tag sprawl. Spec na seção 3. — concluído em 2026-11-29
 - [ ] **SEO-P1-13** (sem issue própria; nasceu da criação de `dsa.craftcodeclub.io`):
   Separação do roadmap DSA: rota `/roadmap/dsa` removida do build e **301 permanente**
   para `dsa.craftcodeclub.io/roadmap/` no `public/_redirects` (o equivalente direto da
