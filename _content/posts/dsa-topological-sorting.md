@@ -2,7 +2,7 @@
 title: "Ordenação Topológica: algoritmos de Kahn e DFS"
 date: '2025-03-24'
 description: "Ordenação Topológica organiza as tarefas com dependências em grafos sem ciclos. Aprenda os algoritmos de Kahn e DFS e onde usá-los na prática."
-topics: ['Algoritmos', 'Grafos']
+topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'

@@ -1,7 +1,8 @@
 'use client';
 
 import type { Event } from '@/lib/events';
-import { isEventPast, getEventStartTimestamp } from '@/lib/date';
+import { isEventPast, getEventStartTimestamp, getCurrentTime } from '@/lib/date';
+import { useHydrated } from '@/lib/useHydrated';
 import Link from 'next/link';
 import EventCard from './EventCard';
 
@@ -11,11 +12,16 @@ interface Props {
   // `limit` from what remains. Pre-slicing on the server would show fewer.
   events: Event[];
   limit?: number;
+  /** Epoch ms captured at build; keeps the first client render equal to the static HTML. */
+  buildTime: number;
 }
 
-export default function UpcomingEventsHome({ events, limit = 2 }: Props) {
+export default function UpcomingEventsHome({ events, limit = 2, buildTime }: Props) {
+  // Hydrate with the build-time clock, then switch to the real one after hydration
+  const now = useHydrated() ? getCurrentTime() : buildTime;
+
   const upcoming = events
-    .filter(e => !isEventPast(e.date, e.time))
+    .filter(e => !isEventPast(e.date, e.time, now))
     .sort((a, b) => getEventStartTimestamp(a.date, a.time) - getEventStartTimestamp(b.date, b.time))
     .slice(0, limit);
 
@@ -38,6 +44,7 @@ export default function UpcomingEventsHome({ events, limit = 2 }: Props) {
               isPast={false}
               compact={true}
               featured={true}
+              now={now}
             />
           ) : (
             <div className="grid gap-8 grid-cols-1 sm:grid-cols-2">
@@ -47,6 +54,7 @@ export default function UpcomingEventsHome({ events, limit = 2 }: Props) {
                   event={event}
                   isPast={false}
                   compact={true}
+                  now={now}
                 />
               ))}
             </div>

@@ -2,7 +2,7 @@
 title: 'Arquitetura de Sistemas Distribuídos'
 date: '2024-03-23'
 description: 'Explorando os fundamentos e melhores práticas na construção de sistemas distribuídos escaláveis'
-topics: ['system-design', 'architecture', 'distributed-systems']
+topics: ['system-design', 'clube-do-livro']
 authors:
   - name: 'John Doe'
     link: 'https://github.com/johndoe'

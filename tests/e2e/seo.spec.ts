@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { imageSize } from 'image-size';
 import { expect, test } from '@playwright/test';
+import { eventBannerPath, ogImages } from '../../src/lib/seo';
+import { SITE_URL } from '../../src/lib/site';
 import {
   DISCORD_PAGE_PATH,
   KEY_ROUTES,
@@ -18,8 +21,19 @@ const EVENTS_DIR = path.join(process.cwd(), '_content', 'events');
 
 const events = fs.readdirSync(EVENTS_DIR).map((fileName) => {
   const { data } = matter(fs.readFileSync(path.join(EVENTS_DIR, fileName), 'utf8'));
-  return { id: fileName.replace(/\.md$/, ''), banner: data.banner as string | undefined };
+  return { id: fileName.replace(/\.md$/, ''), banner: data.banner as string | undefined, image: data.image as string | undefined };
 });
+
+const POSTS_DIR = path.join(process.cwd(), '_content', 'posts');
+
+const posts = fs.readdirSync(POSTS_DIR).map((fileName) => {
+  const { data } = matter(fs.readFileSync(path.join(POSTS_DIR, fileName), 'utf8'));
+  return { id: fileName.replace(/\.md$/, ''), image: data.image as string | undefined };
+});
+
+const POST_ROUTES = posts.map((p) => `/posts/${p.id}`);
+
+const DEFAULT_OG_URL = `${SITE_URL}/og-default.png`;
 
 /** O sufixo que o `title.template` do layout raiz acrescenta, já escapado no HTML. */
 const BRAND_SUFFIX = ' | Craft &amp; Code Club';
@@ -87,14 +101,14 @@ test.describe('card de compartilhamento dos eventos', () => {
     expect(html).toContain('<meta property="og:site_name" content="Craft &amp; Code Club"/>');
   });
 
-  test('evento sem banner não declara imagem no card', async ({ request }) => {
-    const event = events.find((e) => !e.banner);
+  test('evento sem banner cai na imagem padrão do site', async ({ request }) => {
+    const event = events.find((e) => !e.banner && !e.image);
     expect(event, 'nenhum evento sem banner em _content/events').toBeDefined();
 
     const html = await fetchHtml(request, `/events/${event!.id}`);
 
-    expect(html).not.toMatch(/<meta property="og:image"/);
-    expect(html).toContain('<meta name="twitter:card" content="summary"/>');
+    expect(html).toContain(`<meta property="og:image" content="${DEFAULT_OG_URL}"/>`);
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"/>');
   });
 });
 
@@ -169,6 +183,82 @@ test.describe('stubs de paginação', () => {
       expect(rule?.[1], `${source} deveria apontar para ${destination}`).toBe(destination);
       expect(rule?.[2], `${source} precisa ser 301, não ${rule?.[2]}`).toBe('301');
     }
+  });
+});
+
+test.describe('imagem social (og:image)', () => {
+  test('a imagem padrão tem 1200×630 e até 300 KB', () => {
+    const file = path.join(process.cwd(), 'public', 'og-default.png');
+
+    expect(fs.statSync(file).size).toBeLessThanOrEqual(300 * 1024);
+    expect(imageSize(fs.readFileSync(file))).toMatchObject({ width: 1200, height: 630 });
+  });
+
+  for (const route of ['/', '/blog', '/about', '/events', '/join', '/apoiar', ...POST_ROUTES.slice(0, 1)]) {
+    test(`${route} emite og:image com dimensões e card grande`, async ({ request }) => {
+      const html = await fetchHtml(request, route);
+
+      expect(html).toMatch(/<meta property="og:image" content="https?:\/\/[^"]+"/);
+      expect(html).toMatch(/<meta property="og:image:width" content="\d+"/);
+      expect(html).toMatch(/<meta property="og:image:height" content="\d+"/);
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image"/>');
+    });
+  }
+
+  test('post sem `image` usa a imagem padrão', async ({ request }) => {
+    const withoutImage = posts.find((p) => !p.image);
+    expect(withoutImage, 'nenhum post sem image').toBeDefined();
+    const html = await fetchHtml(request, `/posts/${withoutImage!.id}`);
+
+    expect(html).toContain(`<meta property="og:image" content="${DEFAULT_OG_URL}"/>`);
+  });
+
+  test('post com `image` no frontmatter usa o override', async ({ request }) => {
+    const withImage = posts.find((p) => p.image);
+    // Enquanto nenhum post adota o campo, este teste aparece como skipped em
+    // vez de passar sem asserção. O contrato do override é coberto, sem depender
+    // de conteúdo editorial, pelos testes de `ogImages` abaixo.
+    test.skip(!withImage, 'nenhum post usa `image` no frontmatter ainda');
+
+    const html = await fetchHtml(request, `/posts/${withImage!.id}`);
+    // O HTML escapa `&` em `&amp;`; `image` pode ser URL externa ou caminho com
+    // ou sem barra inicial, que a metadata resolve contra o `SITE_URL`.
+    const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)![1].replaceAll('&amp;', '&');
+    const image = withImage!.image!;
+    const expected = /^https?:\/\//i.test(image) ? image : new URL(image.startsWith('/') ? image : `/${image}`, SITE_URL).toString();
+
+    expect(ogImage).toBe(expected);
+  });
+});
+
+test.describe('ogImages (cadeia de resolução)', () => {
+  test('o primeiro candidato definido vence e leva as dimensões do arquivo', () => {
+    const [image] = ogImages('/events/book-club-ddia.png', '/og-default.png');
+
+    expect(image).toEqual({ url: '/events/book-club-ddia.png', width: 1280, height: 720 });
+  });
+
+  test('candidatos vazios ou ausentes caem na imagem padrão', () => {
+    for (const candidates of [[], [undefined], ['', '  '], [undefined, undefined]]) {
+      expect(ogImages(...candidates)).toEqual([{ url: '/og-default.png', width: 1200, height: 630 }]);
+    }
+  });
+
+  test('o override do frontmatter vence o banner do evento', () => {
+    const [image] = ogImages('/events/dsa-a-star.png', eventBannerPath('book-club-ddia.png'));
+
+    expect(image.url).toBe('/events/dsa-a-star.png');
+  });
+
+  test('URL externa passa sem tentar ler o arquivo', () => {
+    expect(ogImages('https://example.com/card.png')).toEqual([{ url: 'https://example.com/card.png' }]);
+  });
+
+  test('eventBannerPath resolve nome relativo, caminho e URL', () => {
+    expect(eventBannerPath(undefined)).toBeUndefined();
+    expect(eventBannerPath('dsa-a-star.png')).toBe('/events/dsa-a-star.png');
+    expect(eventBannerPath('/assets/x.png')).toBe('/assets/x.png');
+    expect(eventBannerPath('https://example.com/x.png')).toBe('https://example.com/x.png');
   });
 });
 

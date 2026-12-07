@@ -2,7 +2,7 @@
 title: "Requisitos que o negócio não pede: Capítulo 2 de DDIA (Parte 1)"
 date: "2026-06-29"
 description: "DDIA Capítulo 2 (Parte 1): requisitos não funcionais, fan-out, views materializadas, percentis, SLO/SLA e a abertura da conversa sobre confiabilidade."
-topics: ["System Design", "Clube do Livro"]
+topics: ['system-design', 'clube-do-livro']
 keywords:
   [
     "DDIA",

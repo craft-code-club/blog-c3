@@ -2,7 +2,7 @@
 title: "Algoritmo de Dijkstra explicado passo a passo"
 date: '2025-01-22'
 description: "Algoritmo de Dijkstra para caminhos mínimos em grafos: veja os fundamentos, as aplicações práticas e a implementação passo a passo com exemplos."
-topics: ['Algoritmos', 'Grafos']
+topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'

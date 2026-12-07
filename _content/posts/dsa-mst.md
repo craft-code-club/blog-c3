@@ -2,7 +2,7 @@
 title: "Árvore Geradora Mínima (MST): Kruskal e Prim"
 date: '2025-05-15'
 description: "Árvore Geradora Mínima (MST) em grafos conexos e ponderados: veja as aplicações em redes e como construí-la com os algoritmos de Kruskal e Prim."
-topics: ['Algoritmos', 'Grafos']
+topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'

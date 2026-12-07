@@ -2,7 +2,7 @@
 title: "Grafos em algoritmos: dicas e truques para entrevistas"
 date: '2025-03-03'
 description: "Dicas e truques de grafos para resolver problemas de algoritmos: como escolher a representação, o percurso certo e evitar os erros mais comuns."
-topics: ['Algoritmos', 'Grafos']
+topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'

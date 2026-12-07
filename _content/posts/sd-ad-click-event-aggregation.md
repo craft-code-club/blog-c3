@@ -2,7 +2,7 @@
 title: "Agregador de cliques em anúncios: System Design de Ads"
 date: '2025-01-21'
 description: "Agregador de eventos de cliques em anúncios: como desenhar o sistema de Ad Click Event Aggregation, com base no capítulo 22 de System Design Interview."
-topics: ['System Design', 'Clube do Livro']
+topics: ['system-design', 'clube-do-livro']
 ---
 
 > Este artigo foi escrito baseado em nossas discussões no último encontro do clube do livro da comunidade, que ocorreu dia 13 de Janeiro de 2025.

@@ -2,7 +2,7 @@
 title: "Não existem soluções, só trade-offs: Capítulo 1 de DDIA"
 date: "2026-06-15"
 description: "DDIA Capítulo 1: trade-offs, OLTP vs. OLAP, nuvem vs. self-hosting, sistemas distribuídos, serverless e privacidade. Notas do Clube do Livro da C3."
-topics: ["System Design", "Clube do Livro"]
+topics: ['system-design', 'clube-do-livro']
 keywords:
   [
     "DDIA",

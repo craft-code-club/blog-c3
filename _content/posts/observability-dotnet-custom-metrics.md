@@ -2,7 +2,7 @@
 title: "Métricas personalizadas em .NET com OpenTelemetry"
 date: '2025-02-15'
 description: "Métricas personalizadas em .NET: aprenda a usar Counters, UpDownCounters, Gauges e Histograms para melhorar a observabilidade das suas aplicações."
-topics: ['.NET', 'Observabilidade']
+topics: ['dotnet', 'observabilidade']
 authors:
   - name: 'Nelson Nobre'
     link: 'https://github.com/NelsonBN'
