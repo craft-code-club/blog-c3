@@ -1,7 +1,7 @@
 ---
-title: 'Skip List'
+title: "Skip List: o que é e como implementar"
 date: '2025-08-03'
-description: 'Skip List é uma estrutura de dados que permite a pesquisa rápida em listas ordenadas, utilizando múltiplas camadas de listas encadeadas.'
+description: "Skip List é uma estrutura de dados que acelera a pesquisa em listas ordenadas com várias camadas de listas encadeadas. Veja como funciona e implemente."
 topics: ['algoritmos', 'estruturas-de-dados']
 authors:
   - name: 'Nelson Nobre'

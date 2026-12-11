@@ -1,7 +1,7 @@
 ---
-title: 'Algoritmo de Dijkstra'
+title: "Algoritmo de Dijkstra explicado passo a passo"
 date: '2025-01-22'
-description: 'Descubra como o algoritmo de Dijkstra revoluciona a resolução de problemas de caminhos mínimos em grafos. Aprenda os fundamentos, aplicações práticas, e veja sua implementação passo a passo!'
+description: "Algoritmo de Dijkstra para caminhos mínimos em grafos: veja os fundamentos, as aplicações práticas e a implementação passo a passo com exemplos."
 topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'

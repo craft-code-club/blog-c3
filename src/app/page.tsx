@@ -22,13 +22,14 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
-              Bem-vindo ao{" "}
+              Comunidade de{" "}
               <span className="text-blue-600 dark:text-blue-400">
-                Craft & Code Club
-              </span>
+                System Design, Algoritmos
+              </span>{" "}
+              e Engenharia de Software
             </h1>
             <p className="mt-3 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300 sm:mt-4">
-              Conhecimento da comunidade para a comunidade
+              Craft & Code Club: conhecimento da comunidade para a comunidade
             </p>
             <div className="mt-8 flex justify-center space-x-4">
               <Link
