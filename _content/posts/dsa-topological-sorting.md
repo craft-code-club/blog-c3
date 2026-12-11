@@ -1,7 +1,7 @@
 ---
-title: 'Grafos: Ordenação Topológica'
+title: "Ordenação Topológica: algoritmos de Kahn e DFS"
 date: '2025-03-24'
-description: 'Ideal para resolver tarefas com dependências, essa técnica organiza processos em grafos sem ciclos, usada em compiladores, planners e mais. Vamos aprender como os algoritmos de Kahn e DFS tornam possível alcançar uma ordem topológica.'
+description: "Ordenação Topológica organiza as tarefas com dependências em grafos sem ciclos. Aprenda os algoritmos de Kahn e DFS e onde usá-los na prática."
 topics: ['algoritmos', 'grafos']
 authors:
   - name: 'Nelson Nobre'
