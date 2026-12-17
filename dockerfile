@@ -1,4 +1,4 @@
-FROM node:26.14.0 AS build-env
+FROM node:26.15.0 AS build-env
 
 WORKDIR /src
 
@@ -11,7 +11,7 @@ RUN npm run build
 
 
 
-FROM nginx:1.31.10 AS prod-env
+FROM nginx:1.31.11 AS prod-env
 
 RUN rm -rf /usr/share/nginx/html/*
 
