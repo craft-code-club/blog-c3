@@ -46,7 +46,7 @@
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^6"
+    "typescript": "^7"
   },
   "overrides": {
     "next": {
