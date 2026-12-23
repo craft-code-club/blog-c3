@@ -1,4 +1,4 @@
-FROM node:26.15.0 AS build-env
+FROM node:26.15.1 AS build-env
 
 WORKDIR /src
 
