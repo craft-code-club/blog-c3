@@ -5,6 +5,8 @@ WORKDIR /src
 COPY package*.json ./
 # Runs the "npm ci" command to install the dependencies specified in the package-lock.json file.
 RUN npm install -g npm && npm ci
+# The build renders Mermaid diagrams in a headless Chromium.
+RUN npx playwright install --with-deps chromium
 
 COPY . .
 RUN npm run build

@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import fs from 'fs';
 import matter from 'gray-matter';
 import path from 'path';
@@ -97,7 +98,8 @@ export function getPaginatedPostsByTopic(topicKey: string, page: number = 1, lim
   return paginatePosts(getPostsByTopic(topicKey), page, limit);
 }
 
-export async function getPostData(id: string): Promise<BlogPost> {
+// cache: generateMetadata e a página pedem o mesmo post; os diagramas renderizam uma vez.
+export const getPostData = cache(async (id: string): Promise<BlogPost> => {
   const fullPath = path.join(postsDirectory, `${id}.md`);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(resolveDiscordLinks(fileContents));
@@ -116,7 +118,7 @@ export async function getPostData(id: string): Promise<BlogPost> {
     authors: data.authors,
     image: data.image,
   };
-}
+});
 
 function mountTopics(postId: string, slugs: string[], topicsMetadata: Record<string, Topic>): Topic[] {
   return slugs.map(slug => {

@@ -219,17 +219,12 @@
   background-color: transparent !important;
 }
 
-.mermaid {
-  display: flex;
-  justify-content: center;
-  margin: 2rem 0;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.3s ease;
-}
-
-.mermaid svg {
+/* SVGs gerados no build pelo rehype-mermaid (id "mermaid-N"). */
+.prose svg[id^="mermaid-"] {
+  display: block;
+  /* !important vence o max-width inline do Mermaid: o diagrama ocupa a coluna. */
   max-width: 100% !important;
+  margin: 2rem auto;
 }
 
 h1,

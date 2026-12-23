@@ -1,0 +1,36 @@
+import type { MermaidConfig } from 'mermaid';
+
+export const mermaidConfig: MermaidConfig = {
+  startOnLoad: false,
+  securityLevel: 'loose',
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#4f46e5',
+    primaryTextColor: '#1e293b',
+    primaryBorderColor: '#6366f1',
+    lineColor: '#4f46e5',
+    secondaryColor: '#64748b',
+    tertiaryColor: '#e2e8f0',
+    fontFamily: 'arial, sans-serif',
+    fontSize: '16px',
+    nodeBorder: '#4f46e5',
+    edgeLabelBackground: 'rgba(255, 255, 255, 0.8)',
+    mainBkg: '#f8fafc',
+    textColor: '#1e293b',
+    arrowheadColor: '#4f46e5',
+    labelColor: '#1e293b',
+    edgeColor: '#4f46e5',
+    nodeTextColor: '#1e293b',
+    edgeTextColor: '#3730a3',
+    edgeTextFontWeight: 'bold',
+    edgeTextFontSize: '14px',
+  },
+  flowchart: {
+    htmlLabels: true,
+    curve: 'basis',
+    useMaxWidth: true,
+    rankSpacing: 100,
+    nodeSpacing: 80,
+    padding: 20,
+  },
+};

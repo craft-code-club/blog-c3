@@ -45,6 +45,10 @@ jobs:
     - name: Install dependencies
       run: npm ci --ignore-scripts
 
+    # O build renderiza os diagramas Mermaid num Chromium headless.
+    - name: Install Chromium
+      run: npx playwright install --with-deps chromium
+
     # Since Next 16, `next build` no longer runs the linter. Without this step a
     # dependency bump can break lint and nobody notices.
     - name: Lint

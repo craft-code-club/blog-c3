@@ -44,6 +44,9 @@ Este blog foi desenvolvido como um template open source, e você está convidado
 # Instalar dependências
 npm install
 
+# Uma vez: Chromium usado para renderizar os diagramas Mermaid
+npx playwright install chromium
+
 # Executar em modo de desenvolvimento
 npm run dev
 ```
@@ -60,6 +63,8 @@ npm run build
 
 # Os arquivos estáticos estarão na pasta 'out'
 ```
+
+Diagramas Mermaid viram SVG no build. Veja [docs/diagrams.md](docs/diagrams.md).
 
 ### Configuração
 

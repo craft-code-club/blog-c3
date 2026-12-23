@@ -13,6 +13,7 @@ repository. Site content and most code comments are in Portuguese.
 - TypeScript (strict), import alias `@/*` for `src/*`
 - Tailwind CSS 4 and `next-themes`
 - `gray-matter`, `unified` (remark/rehype), `js-yaml`, Zod, Mermaid
+  (rendered to SVG at build time, see `docs/diagrams.md`)
 - Playwright (e2e), ESLint
 - npm; deployed to Cloudflare Pages by GitHub Actions
 
@@ -29,11 +30,11 @@ repository. Site content and most code comments are in Portuguese.
 
 ```bash
 npm ci                    # install
+npx playwright install chromium   # once; dev, build and e2e render with it
 npm run dev               # dev server at http://localhost:3000
 npm run lint              # ESLint (next build does not lint)
 npm run build             # static export to out/
 
-npx playwright install chromium   # once, before the first e2e run
 npm run test:e2e                  # all e2e tests; starts the dev server if needed
 npx playwright test tests/e2e/seo.spec.ts   # one spec
 

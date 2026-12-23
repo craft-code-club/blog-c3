@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Resolve arquivos próprios por import.meta.resolve; não pode ser empacotado.
+  serverExternalPackages: ["mermaid-isomorphic"],
   output: "export",
   images: {
     loader: 'custom',
