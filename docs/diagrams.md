@@ -23,9 +23,12 @@ Rode de novo quando a versão do `playwright` mudar.
 ## Comportamento
 
 - Um diagrama com erro de sintaxe **derruba o build**, com a linha do erro.
-- Tema e fonte ficam em `src/lib/mermaid.ts`. O tamanho das caixas é
+- Cada diagrama é renderizado duas vezes, claro e escuro (`mermaid-dark-N`), e
+  o CSS mostra o do tema atual.
+- Temas e fonte ficam em `src/lib/mermaid.ts`. O tamanho das caixas é
   calculado com as fontes da máquina que faz o build.
 - O estilo do SVG está em `src/app/globals.css` (`svg[id^="mermaid-"]`).
 - O `package.json` força o `mermaid-isomorphic` a usar o mesmo `mermaid` do
   projeto (`overrides`); confira os diagramas ao atualizar qualquer um dos dois.
+- Diagramas C4 ignoram temas do Mermaid: no escuro, os rótulos ficam ilegíveis.
 - O SVG aumenta o HTML das páginas com muitos diagramas.

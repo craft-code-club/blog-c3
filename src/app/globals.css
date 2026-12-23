@@ -227,6 +227,16 @@
   margin: 2rem auto;
 }
 
+/* Cada diagrama vem em duas versões; mostra a do tema atual. */
+.prose svg[id^="mermaid-dark-"],
+.dark .prose svg[id^="mermaid-"] {
+  display: none;
+}
+
+.dark .prose svg[id^="mermaid-dark-"] {
+  display: block;
+}
+
 h1,
 h2,
 h3,
