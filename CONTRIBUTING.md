@@ -8,6 +8,7 @@ As a contributor, here are the guidelines we would like you to follow. This help
 - [ Commits and Pull Requests](#-commits-and-pull-requests)
   - [ Conventional Commits](#-conventional-commits)
     - [ Common types you can use (based on the Angular convention):](#-common-types-you-can-use-based-on-the-angular-convention)
+- [ SEO](#-seo)
 - [ Coding Standards](#-coding-standards)
 - [ Tests](#-tests)
 
@@ -78,6 +79,10 @@ feat(blog): add comment section
 - `ai`: Changes to AI tooling: skills, agent instructions (AGENTS.md, CLAUDE.md), prompts, harness config
 - `merge:` Merge a branch into another branch
 - `revert:` Reverts a previous commit
+
+## <a name="seo"></a> SEO
+
+- :heavy_check_mark: **DO** run the [SEO check](./.claude/skills/seo-check/SKILL.md) before publishing or changing a post, event or page. It works as a manual checklist too.
 
 ## <a name="coding-standards"></a> Coding Standards
 

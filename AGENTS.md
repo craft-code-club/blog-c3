@@ -94,6 +94,8 @@ Use the applicable skills under `.claude/skills/`:
   starting or resuming a session, recording questions and gaps, or planning.
 - [`events-creator`](.claude/skills/events-creator/SKILL.md) to create or
   update events.
+- [`seo-check`](.claude/skills/seo-check/SKILL.md) before publishing or
+  changing a post, event or page.
 - [`validacao-visual`](.claude/skills/validacao-visual/SKILL.md) to check a
   rendered page visually.
 - [`npm-vulnerabilities-manager`](.claude/skills/npm-vulnerabilities-manager/SKILL.md)
@@ -118,6 +120,8 @@ Plugins enabled in `.claude/settings.json` add more skills:
 - After completing and validating changes, prepare a commit and request human
   review and approval before creating it.
 - **NEVER** commit untested code: run lint, build and the relevant e2e tests.
+- **ALWAYS** run the [`seo-check`](.claude/skills/seo-check/SKILL.md) skill on
+  new or changed posts, events and pages.
 - **ALWAYS** add or update Playwright e2e tests for new features and bug fixes.
 - **NEVER** remove a failing test to hide a failure. **ALWAYS** investigate
   and fix the cause.
