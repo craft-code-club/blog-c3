@@ -94,7 +94,7 @@ jobs:
       if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       run: curl -fsS --max-time 30 https://craftcodeclub.io/sitemap.xml -o live-sitemap.xml || true
 
-    # Posts/events edited in this push (the sitemap lastmod is the publish date).
+    # Posts/events edited in this push (the sitemap diff only compares URLs).
     # Empty on workflow_dispatch/new branches, where there is no previous commit.
     - name: List changed content
       if: github.ref == 'refs/heads/main' && github.event_name == 'push'

@@ -76,6 +76,25 @@ function getDayInZone(instant: number, timeZone: string): string {
 }
 
 /**
+ * A data de última alteração de um conteúdo ('YYYY-MM-DD'): o `lastmod` do
+ * frontmatter ou, sem ele, a data de publicação. Valor inválido, futuro ou
+ * anterior à publicação quebra o build.
+ */
+export function resolveLastmod(id: string, published: string, lastmod: unknown): string {
+  if (lastmod === undefined) return published;
+
+  // O YAML sem aspas já chega como Date.
+  const value = lastmod instanceof Date ? lastmod.toISOString().slice(0, 10) : String(lastmod);
+  const parsed = new Date(value);
+  const isCalendarDay = !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+
+  if (!isCalendarDay || value < published || value > getTodayInSaoPaulo()) {
+    throw new Error(`"${id}": lastmod inválido (${value}). Use YYYY-MM-DD, entre ${published} e hoje.`);
+  }
+  return value;
+}
+
+/**
  * Default event duration assumed when the `time` field has a start but no
  * explicit end segment, so such events become "past" 1h30m after they start
  * rather than lasting the whole day.
