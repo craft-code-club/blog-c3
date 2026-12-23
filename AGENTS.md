@@ -40,7 +40,8 @@ npx playwright test tests/e2e/seo.spec.ts   # one spec
 npx tsx scripts/validate-roadmap.ts         # validate _content/roadmap/dsa.yml
 ```
 
-CI does not run the e2e tests, so run them locally.
+Pull requests also run the e2e tests, an accessibility check and a Docker
+build; see `docs/ci.md`.
 
 ## Project Structure
 

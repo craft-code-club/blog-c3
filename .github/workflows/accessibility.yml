@@ -1,0 +1,92 @@
+name: Accessibility
+
+on:
+  workflow_dispatch:
+
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test-accessibility:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # One source for the Node version: the dockerfile, which Dependabot keeps up to date.
+      - name: "Read the Node version from the dockerfile"
+        id: node
+        run: |
+          version=$(tr -d '\r' < dockerfile | sed -n 's/^FROM node:\([0-9][0-9.]*\) AS build-env$/\1/p')
+          test -n "$version" || { echo "No 'FROM node:<version> AS build-env' line in the dockerfile" >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: "Setup Node.js"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ steps.node.outputs.version }}
+          cache: npm
+
+      - name: "Install dependencies"
+        run: npm ci --ignore-scripts
+
+      # O build renderiza diagramas num Chromium quando o rehype-mermaid está instalado.
+      - name: "Install Chromium"
+        run: npx playwright install --with-deps chromium
+
+      - name: "Build the site"
+        run: npm run build
+
+      # The pages and the minimum score are in .lighthouserc.json. Pinned and run with npx, so it is not a
+      # dependency of the project. The three commands are what "autorun" runs, without its health check:
+      # that one warns "GitHub token not set", and the token is only for commit statuses, not for this setup.
+      - name: "Collect Lighthouse reports"
+        run: npx --yes @lhci/cli@0.16.1 collect
+
+      # Fails the job when a page scores below the minimum in .lighthouserc.json
+      - name: "Assert the accessibility score"
+        run: npx --yes @lhci/cli@0.16.1 assert
+
+      - name: "Write the Lighthouse reports"
+        if: ${{ !cancelled() && hashFiles('.lighthouseci/lhr-*.json') != '' }}
+        run: npx --yes @lhci/cli@0.16.1 upload
+
+      - name: "Build the report"
+        if: ${{ !cancelled() && hashFiles('.lighthouseci/manifest.json') != '' }}
+        run: |
+          node .github/scripts/accessibility-summary.mjs > accessibility-report.md
+          cat accessibility-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Upload Lighthouse reports"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: AccessibilityReports
+          path: .lighthouseci/
+          if-no-files-found: ignore
+
+      # A pull request from a fork gets a read-only token and cannot comment.
+      - name: "Add the report to the PR comment"
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('accessibility-report.md') != '' }}
+        with:
+          header: accessibility-report
+          hide_and_recreate: true
+          hide_classify: "OUTDATED"
+          path: accessibility-report.md
