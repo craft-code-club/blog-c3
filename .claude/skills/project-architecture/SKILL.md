@@ -1,6 +1,6 @@
 ---
 name: project-architecture
-description: 'Where code goes and how to shape it in this Next.js static site: thin routes in src/app, UI in src/components, loading and rules in one src/lib module per capability, content in _content. Use whenever adding or moving a page, route, component, content type, frontmatter field or business rule, or when deciding folder structure, even if the user does not mention architecture.'
+description: 'Where code goes and how to shape it in this Next.js static site: thin routes in src/app, UI in src/components, loading and rules in one src/lib module per capability, content in _content. Use whenever adding or moving a page, route, component, content type, frontmatter field or business rule, changing styling or SEO metadata, or when deciding folder structure, even if the user does not mention architecture.'
 license: MIT
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
@@ -43,6 +43,20 @@ Dependencies go one way. `lib` never imports from `app` or `components`, and `co
 ## Server and client components
 
 Components are server components unless they need state, effects or browser APIs (`'use client'`). A client component cannot pull `fs` into the bundle, so it uses `import type` only from modules that import `fs`, directly or through another module (`events`, `posts`, `topics`, `roadmap`, `seo`, `structured-data`). The page loads the data and passes it as props. Modules such as `date`, `site` and `discord` can be imported normally.
+
+## Components and styling
+
+- Function components only, one per PascalCase file.
+- Use `next/link` for internal links and `next/image` for images.
+- Tailwind CSS 4 is configured in `src/app/globals.css` (`@theme`, the typography plugin). There is no `tailwind.config.js`.
+- Dark mode is the `.dark` class set by `next-themes`; style it with the `dark:` variant.
+
+## SEO
+
+- Set page metadata with the Next.js Metadata API. Shared helpers live in `src/lib/seo.ts`.
+- A page that declares its own `openGraph` spreads `OG_DEFAULTS` and sets `images` with `ogImages()`, because Next merges metadata shallowly.
+- The layout sets a self-referencing canonical. Redirect and duplicate pages override it.
+- Structured data is built in `src/lib/structured-data.ts` and rendered with `JsonLd`.
 
 ## Structure
 

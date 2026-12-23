@@ -70,6 +70,8 @@ The roadmap is served by <https://dsa.craftcodeclub.io> (see
 - Invalid content must fail the build, not disappear from the site.
 - Apply SOLID principles pragmatically; do not add layers or abstractions
   without a second use.
+- Aim for WCAG AA: semantic HTML, keyboard access, alt text and enough
+  contrast.
 
 ## Session Workflow
 
