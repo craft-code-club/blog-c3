@@ -30,5 +30,6 @@ Rode de novo quando a versão do `playwright` mudar.
 - O estilo do SVG está em `src/app/globals.css` (`svg[id^="mermaid-"]`).
 - O `package.json` força o `mermaid-isomorphic` a usar o mesmo `mermaid` do
   projeto (`overrides`); confira os diagramas ao atualizar qualquer um dos dois.
-- Diagramas C4 ignoram temas do Mermaid: no escuro, os rótulos ficam ilegíveis.
+- Desde o Mermaid 13 os rótulos são texto SVG (sem HTML) e não há `themeCSS`;
+  os diagramas C4 seguem o tema claro e o escuro.
 - O SVG aumenta o HTML das páginas com muitos diagramas.

@@ -29,7 +29,6 @@ const lightConfig: MermaidConfig = {
     edgeTextFontSize: '14px',
   },
   flowchart: {
-    htmlLabels: true,
     curve: 'basis',
     useMaxWidth: true,
     rankSpacing: 100,
