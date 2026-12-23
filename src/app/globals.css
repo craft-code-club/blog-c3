@@ -219,17 +219,22 @@
   background-color: transparent !important;
 }
 
-.mermaid {
-  display: flex;
-  justify-content: center;
-  margin: 2rem 0;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.3s ease;
+/* SVGs gerados no build pelo rehype-mermaid (id "mermaid-N"). */
+.prose svg[id^="mermaid-"] {
+  display: block;
+  /* !important vence o max-width inline do Mermaid: o diagrama ocupa a coluna. */
+  max-width: 100% !important;
+  margin: 2rem auto;
 }
 
-.mermaid svg {
-  max-width: 100% !important;
+/* Cada diagrama vem em duas versões; mostra a do tema atual. */
+.prose svg[id^="mermaid-dark-"],
+.dark .prose svg[id^="mermaid-"] {
+  display: none;
+}
+
+.dark .prose svg[id^="mermaid-dark-"] {
+  display: block;
 }
 
 h1,

@@ -29,7 +29,7 @@ Este blog foi desenvolvido como um template open source, e você está convidado
 
 ## 🛠 Tecnologias Utilizadas
 
-- **Next.js 15** - Framework React com suporte a SSG
+- **Next.js 16** - Framework React com suporte a SSG
 - **TypeScript** - Tipagem estática
 - **Tailwind CSS** - Estilização e design system
 - **next-themes** - Suporte a tema claro/escuro
@@ -43,6 +43,9 @@ Este blog foi desenvolvido como um template open source, e você está convidado
 ```bash
 # Instalar dependências
 npm install
+
+# Uma vez: Chromium usado para renderizar os diagramas Mermaid
+npx playwright install chromium
 
 # Executar em modo de desenvolvimento
 npm run dev
@@ -60,6 +63,8 @@ npm run build
 
 # Os arquivos estáticos estarão na pasta 'out'
 ```
+
+Diagramas Mermaid viram SVG no build. Veja [docs/diagrams.md](docs/diagrams.md).
 
 ### Configuração
 
@@ -150,12 +155,19 @@ Contribuições são bem-vindas! Se você encontrou um bug ou tem uma sugestão 
 
 ## 🤖 Trabalhando com agentes de IA
 
-Este repositório traz skills em `.agents/skills/`, que agentes como o Claude Code carregam sozinhos quando a tarefa se encaixa.
+Este repositório traz skills em `.claude/skills/`, que agentes como o Claude Code carregam sozinhos quando a tarefa se encaixa.
 
 | Skill | Quando roda |
 |---|---|
-| [`pr-watch`](.agents/skills/pr-watch/SKILL.md) | **Sempre que um PR é aberto**, e quando pedirem para checar ou fechar comentários de PR |
-| [`validacao-visual`](.agents/skills/validacao-visual/SKILL.md) | Quando precisa *ver* uma página renderizada: layout, quebra de texto, contraste, tema, mobile |
+| [`project-architecture`](.claude/skills/project-architecture/SKILL.md) | Ao adicionar funcionalidades ou decidir onde o código fica |
+| [`session-workflow`](.claude/skills/session-workflow/SKILL.md) | Trabalho com 3 ou mais tarefas ou dúvidas em aberto: planejar, registrar e retomar |
+| [`events-creator`](.claude/skills/events-creator/SKILL.md) | Ao criar ou atualizar eventos |
+| [`git-commit`](.claude/skills/git-commit/SKILL.md) | Ao fazer commits |
+| [`npm-vulnerabilities-manager`](.claude/skills/npm-vulnerabilities-manager/SKILL.md) | Alertas de segurança do npm e overrides |
+| [`grilling`](.claude/skills/grilling/SKILL.md) | Para questionar um plano ou desenho a fundo (também `/grill-me`) |
+| [`humanizer`](.claude/skills/humanizer/SKILL.md) | Para tirar marcas de texto gerado por IA |
+| [`pr-watch`](.claude/skills/pr-watch/SKILL.md) | **Sempre que um PR é aberto**, e quando pedirem para checar ou fechar comentários de PR |
+| [`validacao-visual`](.claude/skills/validacao-visual/SKILL.md) | Quando precisa *ver* uma página renderizada: layout, quebra de texto, contraste, tema, mobile |
 
 **Ao abrir um PR, a `pr-watch` é obrigatória.** Ela cobre o ciclo até o fim: conferir comentários de review e checks de CI, verificar cada alegação antes de agir (bot erra), responder com evidência, resolver as threads e reportar. Alguns pontos que ela fixa:
 

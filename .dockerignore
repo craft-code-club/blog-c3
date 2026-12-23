@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.git
+.tmp
+.data
+test-results
