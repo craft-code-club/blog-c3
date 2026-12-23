@@ -16,21 +16,36 @@ env:
 permissions: {}
 
 
+# Um push novo num PR cancela a execução anterior. Na `main` nada é cancelado: o
+# IndexNow calcula o que mudou a partir do push anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 jobs:
   build:
     runs-on: ubuntu-latest
     name: Build Pages
+    timeout-minutes: 15
     permissions:
       contents: read
-      actions: write
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+    # One source for the Node version: the dockerfile, which Dependabot keeps up to date.
+    - name: "Read the Node version from the dockerfile"
+      id: node
+      run: |
+        version=$(tr -d '\r' < dockerfile | sed -n 's/^FROM node:\([0-9][0-9.]*\) AS build-env$/\1/p')
+        test -n "$version" || { echo "No 'FROM node:<version> AS build-env' line in the dockerfile" >&2; exit 1; }
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
     - name: Setup Node
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
-        node-version: "20"
+        node-version: ${{ steps.node.outputs.version }}
         cache: npm
 
     - name: Restore cache
@@ -49,6 +64,10 @@ jobs:
     # dependency bump can break lint and nobody notices.
     - name: Lint
       run: npm run lint
+
+    # Nenhuma rota renderiza o roadmap, então o build não apanha erros nele.
+    - name: Validate roadmap
+      run: npx tsx scripts/validate-roadmap.ts
 
     - name: Build with Next.js
       run: npm run build
@@ -70,6 +89,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     name: Deploy to Cloudflare Pages
+    timeout-minutes: 10
     # Forks don't have access to secrets nor a writable GITHUB_TOKEN
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
     permissions:
