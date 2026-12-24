@@ -87,6 +87,7 @@ title: 'Título do Post'
 date: '2024-03-20'
 description: 'Descrição do post que aparecerá na listagem'
 topics: ['algoritmos', 'grafos']
+# image: '/posts/capa.png' # opcional: sem ela, a imagem social é gerada no build
 authors:
   - name: 'Nome do Autor'
     link: 'https://github.com/nomedautor'
@@ -96,6 +97,8 @@ Conteúdo do post em Markdown...
 ```
 
 Os `topics` são **slugs** do registro `_content/tags/`: cada slug precisa de um ficheiro `_content/tags/<slug>.md` (com `name`, `key` e `description`). Um slug sem registro quebra o build. Reutilize um tópico existente antes de criar um novo.
+
+Imagem social do post: ver [Imagens sociais (og:image)](docs/og-images.md).
 
 [Mais exemplos de posts](docs/examples/post-example.md)
 
