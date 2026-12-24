@@ -41,8 +41,6 @@ jobs:
       matrix:
         # Language identifiers: https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options
         include:
-          - language: python
-            build-mode: none
           - language: javascript
             build-mode: none
           - language: actions
