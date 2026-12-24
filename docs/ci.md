@@ -27,6 +27,14 @@ npx --yes @lhci/cli@0.16.1 collect
 npx --yes @lhci/cli@0.16.1 assert
 ```
 
+## Timeouts
+
+Cada job tem `timeout-minutes` com folga sobre a execução mais lenta observada.
+Os passos `Run e2e tests` (10) e `Collect Lighthouse reports` (8) têm limite
+próprio, menor que o do job, para que um passo preso falhe sem cancelar o job e
+os passos de relatório ainda corram. Se os tempos normais subirem, ajuste os
+valores.
+
 ## Checks obrigatórios
 
 O ruleset da `main` exige `Build Pages`, `Deploy to Cloudflare Pages`, `CodeQL`

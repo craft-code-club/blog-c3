@@ -18,7 +18,7 @@ jobs:
   test-accessibility:
     name: Accessibility
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write
@@ -57,6 +57,7 @@ jobs:
       # dependency of the project. The three commands are what "autorun" runs, without its health check:
       # that one warns "GitHub token not set", and the token is only for commit statuses, not for this setup.
       - name: "Collect Lighthouse reports"
+        timeout-minutes: 8
         run: npx --yes @lhci/cli@0.16.1 collect
 
       # Fails the job when a page scores below the minimum in .lighthouserc.json

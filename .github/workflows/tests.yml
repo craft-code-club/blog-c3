@@ -18,7 +18,7 @@ jobs:
   test-project:
     name: Test project
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
       issues: read
@@ -52,6 +52,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: "Run e2e tests"
+        timeout-minutes: 10
         run: npx playwright test --reporter=github,junit,html
         env:
           PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
