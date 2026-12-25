@@ -78,6 +78,17 @@ export function ogImages(...candidates: (string | undefined)[]): OGImage[] {
   return [{ url, width, height }];
 }
 
+/** Tamanho das imagens sociais geradas no build (`src/app/og/[file]`). */
+export const OG_SIZE = { width: 1200, height: 630 };
+
+/**
+ * Imagem social de um post: o `image` do frontmatter ou, na falta, a gerada no
+ * build. A gerada não está em `public/`, então as dimensões são as declaradas.
+ */
+export function postOgImages(id: string, image?: string): OGImage[] {
+  return image?.trim() ? ogImages(image) : [{ url: `/og/${id}.png`, ...OG_SIZE }];
+}
+
 /** Resolve o `banner` de um evento (nome de arquivo em `public/events/`) para um caminho de imagem. */
 export function eventBannerPath(banner?: string): string | undefined {
   if (!banner) return undefined;

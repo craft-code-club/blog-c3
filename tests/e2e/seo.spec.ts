@@ -205,12 +205,33 @@ test.describe('imagem social (og:image)', () => {
     });
   }
 
-  test('post sem `image` usa a imagem padrão', async ({ request }) => {
-    const withoutImage = posts.find((p) => !p.image);
-    expect(withoutImage, 'nenhum post sem image').toBeDefined();
-    const html = await fetchHtml(request, `/posts/${withoutImage!.id}`);
+  test('post sem `image` usa a imagem gerada, também no JSON-LD', async ({ request }) => {
+    const withoutImage = posts.find((p) => !p.image)!;
+    const html = await fetchHtml(request, `/posts/${withoutImage.id}`);
+    const url = `${SITE_URL}/og/${withoutImage.id}.png`;
 
-    expect(html).toContain(`<meta property="og:image" content="${DEFAULT_OG_URL}"/>`);
+    expect(html).toContain(`<meta property="og:image" content="${url}"/>`);
+    expect(html).toContain(`"image":"${url}"`);
+  });
+
+  test('cada post sem `image` tem um PNG 1200×630 até 300 KB', async ({ request }) => {
+    test.setTimeout(120_000);
+
+    for (const { id } of posts.filter((p) => !p.image)) {
+      const response = await request.get(`/og/${id}.png`);
+      expect(response.status(), id).toBe(200);
+      const body = await response.body();
+
+      expect(imageSize(body), id).toMatchObject({ type: 'png', width: 1200, height: 630 });
+      expect(body.length, `${id}: ${body.length} bytes`).toBeLessThanOrEqual(300 * 1024);
+    }
+  });
+
+  test('nenhum banner de evento passa de 300 KB (limite do WhatsApp)', () => {
+    const banners = path.join(process.cwd(), 'public', 'events');
+    const heavy = fs.readdirSync(banners).filter((file) => fs.statSync(path.join(banners, file)).size > 300 * 1024);
+
+    expect(heavy).toEqual([]);
   });
 
   test('post com `image` no frontmatter usa o override', async ({ request }) => {

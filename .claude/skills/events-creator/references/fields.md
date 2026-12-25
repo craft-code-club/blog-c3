@@ -18,6 +18,7 @@ Field values (titles, descriptions, examples) are Portuguese because the event c
 | `openSession` | no | `true`/`false` | Automation only: `true` publishes the `sessionLink` in Discord notifications for everyone. Omitted = moderators only. | `true` |
 | `youtubeTitle` | no | text | Automation only: title used for the YouTube live (falls back to `title`). | `"Clube do Livro DDIA: Capítulo 8 - Transações - Parte 3"` |
 | `banner` | no | file name | Image in `public/events/`; also the link preview image. | `"book-club-ddia.png"` |
+| `image` | no | path in `public/` or URL | Overrides the link preview image (wins over `banner`). PNG/JPEG up to 300 KB. | `"/events/minha-capa.png"` |
 | `registrationLink` | no | `"{{discord-link}}"` or URL | Participation button. Zoom/Discord: `"{{discord-link}}"`. YouTube live: the live URL. | `"{{discord-link}}"` |
 | `recordingLink` | no | URL | Recording or live (YouTube). Future events do not have it yet. | `"https://www.youtube.com/watch?v=XXXXXXXXXXX"` |
 | `postLink` | no | URL | Related blog post ("Ler Artigo" button). | `"https://craftcodeclub.io/posts/ddia-trade-offs-arquitetura-de-sistemas"` |
@@ -27,7 +28,7 @@ Field values (titles, descriptions, examples) are Portuguese because the event c
 
 ## Key order in the file
 
-`title, description, date, time, location, type, isLive, openSession, youtubeTitle, banner, registrationLink, recordingLink, postLink, excalidrawLink, speakers, tags`
+`title, description, date, time, location, type, isLive, openSession, youtubeTitle, banner, image, registrationLink, recordingLink, postLink, excalidrawLink, speakers, tags`
 
 ## Never in an event file
 
