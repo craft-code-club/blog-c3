@@ -1,6 +1,7 @@
 ---
 title: "Algoritmo de Dijkstra explicado passo a passo"
 date: '2025-01-22'
+lastmod: '2025-01-25'
 description: "Algoritmo de Dijkstra para caminhos mínimos em grafos: veja os fundamentos, as aplicações práticas e a implementação passo a passo com exemplos."
 topics: ['algoritmos', 'grafos']
 authors:

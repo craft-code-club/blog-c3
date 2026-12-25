@@ -1,6 +1,7 @@
 ---
 title: 'Arquitetura de Sistemas Distribuídos'
 date: '2024-03-23'
+lastmod: '2024-04-02' # opcional: última alteração do conteúdo
 description: 'Explorando os fundamentos e melhores práticas na construção de sistemas distribuídos escaláveis'
 topics: ['system-design', 'clube-do-livro']
 authors:

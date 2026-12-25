@@ -85,6 +85,7 @@ Os posts devem ser criados na pasta `_content/posts/` seguindo o formato:
 ---
 title: 'Título do Post'
 date: '2024-03-20'
+lastmod: '2024-04-02' # opcional: última alteração do conteúdo
 description: 'Descrição do post que aparecerá na listagem'
 topics: ['algoritmos', 'grafos']
 authors:
@@ -98,6 +99,8 @@ Conteúdo do post em Markdown...
 Os `topics` são **slugs** do registro `_content/tags/`: cada slug precisa de um ficheiro `_content/tags/<slug>.md` (com `name`, `key` e `description`). Um slug sem registro quebra o build. Reutilize um tópico existente antes de criar um novo.
 
 [Mais exemplos de posts](docs/examples/post-example.md)
+
+O `lastmod` é opcional: ver [Sitemap e campo `lastmod`](docs/sitemap.md).
 
 #### Slug
 ```

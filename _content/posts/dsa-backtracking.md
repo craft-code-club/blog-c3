@@ -1,6 +1,7 @@
 ---
 title: "Backtracking: o que é e como resolver problemas com ele"
 date: '2025-05-25'
+lastmod: '2025-05-26'
 description: "Backtracking é a técnica que explora soluções possíveis e recua quando um caminho falha. Aprenda o conceito e aplique-o em problemas clássicos."
 topics: ['algoritmos', 'backtracking']
 authors:

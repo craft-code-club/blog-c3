@@ -1,6 +1,7 @@
 ---
 title: "Escala destrói sonhos: o Capítulo 2 de DDIA (Parte 2)"
 date: "2026-07-06"
+lastmod: "2026-07-09"
 description: "DDIA Capítulo 2 (Parte 2): confiabilidade, tolerância a falhas, escalabilidade e manutenibilidade. Notas do Clube do Livro da Craft Code Club."
 topics: ['system-design', 'clube-do-livro']
 keywords:

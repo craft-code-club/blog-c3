@@ -1,6 +1,7 @@
 ---
 title: "Algoritmo de Bellman-Ford: caminho mínimo com pesos negativos"
 date: '2025-02-02'
+lastmod: '2025-02-03'
 description: "Algoritmo de Bellman-Ford resolve o caminho mínimo em grafos com pesos negativos. Veja a teoria, as aplicações e a implementação passo a passo."
 topics: ['algoritmos', 'grafos']
 authors:

@@ -1,6 +1,7 @@
 ---
 title: "Árvore Geradora Mínima (MST): Kruskal e Prim"
 date: '2025-05-15'
+lastmod: '2025-05-17'
 description: "Árvore Geradora Mínima (MST) em grafos conexos e ponderados: veja as aplicações em redes e como construí-la com os algoritmos de Kruskal e Prim."
 topics: ['algoritmos', 'grafos']
 authors:
