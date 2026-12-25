@@ -1,9 +1,12 @@
 # Template: feature and module documentation
 
-Not session files: kept up to date, never deleted with the session. Write from
-the code: real routes, type names and defaults. Omit any section with nothing
-real to say. No introductions, restated headings, promotional adjectives or
-generic bullets; every line must be actionable. Never write a real secret.
+Not session files: kept up to date (update them in the task that changes the code), never deleted with the session. Write from
+the code: real routes, type names and defaults. Cover endpoints, contracts,
+errors per contract, configuration (secrets, env vars, feature flags with
+defaults and examples) and mermaid diagrams for flows. Omit any section with
+nothing real to say. No introductions, restated headings, promotional
+adjectives or generic bullets; every line must be actionable. Never write a
+real secret.
 
 ## `docs/<capability>.md`
 
@@ -33,8 +36,8 @@ Response `201`: `{ "id": "9a1b...", "total": 25.9, "status": "Pending" }`
 | Name | Kind | Default | Example | Required |
 | --- | --- | --- | --- | --- |
 | `ConnectionStrings__Orders` | secret | none | `Host=db;...` | yes |
-| `Orders__MaxLines` | env var | `50` | `100` | no |
-| `Orders:EnableReservations` | feature flag | `false` | `true` | no |
+| `ORDERS_MAX_LINES` | env var | `50` | `100` | no |
+| `ORDERS_ENABLE_RESERVATIONS` | feature flag | `false` | `true` | no |
 
 ## Flow
 
@@ -59,7 +62,7 @@ Links to `docs/modules/<module>.md`.
 **Responsibility:** What it owns.
 **Depends on:** Ports and modules it uses.
 **Used by:** Callers.
-**Rules:** Invariants it enforces, with defaults (for example expiry `Orders__ReservationMinutes`, default `15`).
+**Rules:** Invariants it enforces, with defaults (for example expiry `ORDERS_RESERVATION_MINUTES`, default `15`).
 
 ```mermaid
 stateDiagram-v2
