@@ -1,0 +1,23 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./out",
+      "numberOfRuns": 1,
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/blog.html",
+        "http://localhost/posts/dsa-mst.html",
+        "http://localhost/events.html",
+        "http://localhost/events/book-club-ddia-chapter-1.html",
+        "http://localhost/topics.html",
+        "http://localhost/about.html",
+        "http://localhost/join.html"
+      ],
+      "settings": { "onlyCategories": ["accessibility"], "chromeFlags": "--no-sandbox" }
+    },
+    "assert": {
+      "assertions": { "categories:accessibility": ["error", { "minScore": 0.94 }] }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+  }
+}

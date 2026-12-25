@@ -54,3 +54,6 @@ next-env.d.ts
 
 # claude session state (session-workflow skill)
 /docs/sessions/
+
+# Lighthouse
+.lighthouseci/
