@@ -24,3 +24,4 @@
 - [ ] I have performed a self-review of my code.
 - [ ] I implemented tests for new features.
 - [ ] I tested the features already implemented.
+- [ ] For new or changed posts, events or pages, I ran the SEO check (`.claude/skills/seo-check`).

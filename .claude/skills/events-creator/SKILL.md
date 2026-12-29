@@ -87,6 +87,8 @@ Banners live in `public/events/<file>`. If the user names a banner that does not
    - [ ] links are real and complete; no empty field or placeholder;
    - [ ] body (if any) adds value and does not repeat date/time/location/speakers.
 
+5. Run the [`seo-check`](../seo-check/SKILL.md) skill on the event.
+
 Finish with: the file path, the lint result, and one line with the warnings accepted/declined. Do not commit unless asked.
 
 ## Updating an existing event
