@@ -6,6 +6,7 @@ import '../assets/inline-code.css';
 import { getTopicsMetadataAsDictionary, Topic } from './topics';
 import { resolveDiscordLinks } from './discord';
 import { markdownToHtml } from './markdown';
+import { resolveLastmod } from './date';
 
 const postsDirectory = path.join(process.cwd(), '_content', 'posts');
 
@@ -13,6 +14,8 @@ export type BlogPost = {
   id: string;
   title: string;
   date: string;
+  /** Última alteração relevante do conteúdo; sem `lastmod` no frontmatter, é a `date`. */
+  lastmod: string;
   description: string;
   topics: Topic[];
   keywords?: string[];
@@ -45,6 +48,7 @@ export function getSortedPostsData(): Omit<BlogPost, 'contentHtml'>[] {
       id,
       title: data.title,
       date: data.date,
+      lastmod: resolveLastmod(id, data.date, data.lastmod),
       description: data.description,
       topics: mountTopics(id, data.topics, topicsMetadata),
       keywords: Array.isArray(data.keywords) ? data.keywords : data.keywords ? [data.keywords] : [],
@@ -110,6 +114,7 @@ export async function getPostData(id: string): Promise<BlogPost> {
     contentHtml,
     title: data.title,
     date: data.date,
+    lastmod: resolveLastmod(id, data.date, data.lastmod),
     description: data.description,
     topics: mountTopics(id, data.topics, topicsMetadata),
     keywords: Array.isArray(data.keywords) ? data.keywords : [],

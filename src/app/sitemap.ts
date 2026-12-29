@@ -1,92 +1,52 @@
 import { MetadataRoute } from 'next'
 import { getSortedPostsData } from '@/lib/posts'
-import { getEvents } from '@/lib/events'
+import { getEvents, getPaginatedPastEvents } from '@/lib/events'
 import { getSortedTopicList } from '@/lib/topics'
+import { isEventPast } from '@/lib/date'
 import { SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
+/** A data mais recente entre as conhecidas; sem nenhuma, a entrada sai sem lastmod. */
+const newest = (...dates: (string | undefined)[]) => dates.filter(Boolean).sort().at(-1)
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_URL
-  
-  // Static routes
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/events`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/book-clubs/designing-data-intensive-applications`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/join`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/apoiar`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/topics`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-  ]
-
-  // Dynamic blog post routes
   const posts = getSortedPostsData()
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/posts/${post.id}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
+  const { allEvents, past } = getEvents()
 
-  // Dynamic event routes
-  const { allEvents } = getEvents()
-  const eventRoutes: MetadataRoute.Sitemap = allEvents.map((event) => ({
-    url: `${baseUrl}/events/${event.id}`,
-    lastModified: new Date(event.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }))
+  const lastPost = newest(...posts.map((post) => post.lastmod))
+  const lastPastEvent = newest(...past.map((event) => event.date))
 
-  // Dynamic topic routes
-  const topics = getSortedTopicList()
-  const topicRoutes: MetadataRoute.Sitemap = topics.map((topic) => ({
-    url: `${baseUrl}/topics/${topic.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }))
+  const entry = (route: string, lastModified?: string) => ({
+    url: `${SITE_URL}${route}`,
+    ...(lastModified && { lastModified }),
+  })
 
-  return [...staticRoutes, ...postRoutes, ...eventRoutes, ...topicRoutes]
+  return [
+    entry('', newest(lastPost, lastPastEvent)),
+    entry('/blog', lastPost),
+    entry('/events', lastPastEvent),
+    entry('/topics', lastPost),
+    // Páginas fixas: atualize a data quando mudar o texto da página.
+    entry('/book-clubs/designing-data-intensive-applications', '2026-11-29'),
+    entry('/about', '2026-09-26'),
+    entry('/join', '2026-11-29'),
+    entry('/apoiar', '2026-11-29'),
+    entry('/codigo-conduta', '2026-08-30'),
+    ...posts.map((post) => entry(`/posts/${post.id}`, post.lastmod)),
+    // Um evento por acontecer não tem data de alteração conhecida: a dele está no futuro.
+    ...allEvents.map((event) =>
+      entry(`/events/${event.id}`, isEventPast(event.date, event.time) ? event.date : undefined),
+    ),
+    // Cada evento novo no histórico desloca todas as páginas.
+    ...Array.from({ length: getPaginatedPastEvents().totalPages }, (_, i) =>
+      entry(`/events/past/${i + 1}`, lastPastEvent),
+    ),
+    ...getSortedTopicList().map((topic) =>
+      entry(
+        `/topics/${topic.slug}`,
+        newest(...posts.filter((post) => post.topics.some((t) => t.key === topic.key)).map((post) => post.lastmod)),
+      ),
+    ),
+  ]
 }

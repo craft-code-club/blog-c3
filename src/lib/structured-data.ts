@@ -92,9 +92,8 @@ export function blogPostingJsonLd(post: BlogPost): JsonLdObject {
     url,
     headline: post.title,
     description: post.description,
-    // Sem data de modificação no frontmatter: a publicação é a última versão conhecida.
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.lastmod,
     inLanguage: SITE_LANGUAGE,
     image: absoluteUrl('/logo.png'),
     keywords: post.keywords?.length ? post.keywords : undefined,

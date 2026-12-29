@@ -1,6 +1,7 @@
 ---
 title: "Algoritmo A* (A-Star): caminho mais curto com heurística"
 date: '2025-02-16'
+lastmod: '2025-02-18'
 description: "Algoritmo A* (A-Star) encontra o caminho mais curto em grafos com heurística admissível. Veja como combina custo real e heurística em jogos e IA."
 topics: ['algoritmos', 'grafos']
 authors:

@@ -8,7 +8,7 @@
  * Submits to api.indexnow.org the URLs that are new or removed (sitemap of the
  * build, out/sitemap.xml, vs the live one, live-sitemap.xml) plus the posts and
  * events whose markdown changed in this deploy (changed-content.txt, a
- * `git diff --name-only` list: the sitemap lastmod is the publish date, so it
+ * `git diff --name-only` list: the sitemap diff only compares URLs, so it
  * cannot tell an edit). Never fails the pipeline: problems are only warnings.
  *
  * Env: SITE_URL (default https://craftcodeclub.io), INDEXNOW_KEY (default: the
