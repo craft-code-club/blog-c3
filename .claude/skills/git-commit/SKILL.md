@@ -183,7 +183,8 @@ Assisted-by: Claude claude-sonnet-5-5
    - Sanity checks: no secrets/tokens, no stray debug logging, no unrelated formatting churn.
 5. **Describe the staged change in 1–2 sentences** (what + why) before writing the message.
    - If you can't describe it cleanly, the commit is too big or mixed, return to step 2.
-6. **Write and execute the commit** following the format above.
+6. **Run the smallest relevant verification** (fastest meaningful unit test, lint, or build).
+7. **Write and execute the commit** following the format above.
    - Choose the type deliberately (it signals the kind of change and the SemVer impact).
    - Single-line subject (human-written commit only):
      ```bash
@@ -206,7 +207,6 @@ Assisted-by: Claude claude-sonnet-5-5
      EOF
      )"
      ```
-7. **Run the smallest relevant verification** (fastest meaningful unit test, lint, or build).
 8. **Repeat** for the next commit until the working tree is clean.
 
 ## Examples
