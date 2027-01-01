@@ -1,6 +1,6 @@
 import type { Event } from '@/lib/events';
 import type { BlogPost } from '@/lib/posts';
-import { OG_DEFAULTS } from '@/lib/seo';
+import { OG_DEFAULTS, postOgImages } from '@/lib/seo';
 import { absoluteUrl, SITE_URL } from '@/lib/site';
 
 /**
@@ -96,7 +96,7 @@ export function blogPostingJsonLd(post: BlogPost): JsonLdObject {
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: SITE_LANGUAGE,
-    image: absoluteUrl('/logo.png'),
+    image: absoluteUrl(postOgImages(post.id, post.image)[0].url),
     keywords: post.keywords?.length ? post.keywords : undefined,
     articleSection: post.topics.map((topic) => topic.name),
     author: (post.authors ?? []).map((author) => ({

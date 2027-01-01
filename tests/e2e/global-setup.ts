@@ -11,6 +11,7 @@ const DYNAMIC_ROUTE_SAMPLES = [
   '/blog/page/1',
   '/events/book-club-ddia-chapter-1',
   '/events/past/1',
+  '/og/dsa-dijkstra.png',
   '/posts/dsa-dijkstra',
   '/topics/algoritmos',
   '/topics/algoritmos/page/1',
@@ -58,7 +59,7 @@ export default async function globalSetup(config: FullConfig) {
 function dynamicRoutePatterns(): { route: string; regex: RegExp }[] {
   return fs
     .readdirSync(APP_DIR, { recursive: true, encoding: 'utf8' })
-    .filter((file) => path.basename(file) === 'page.tsx' && file.includes('['))
+    .filter((file) => /^(page|route)\.tsx?$/.test(path.basename(file)) && file.includes('['))
     .map((file) => {
       const segments = path
         .dirname(file)

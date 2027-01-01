@@ -1,21 +1,19 @@
 # Contributing
 
-We would love for you to contribute to this project and help make it even better than it is today!  
+We would love for you to contribute to this project and help make it even better than it is today!
 As a contributor, here are the guidelines we would like you to follow. This helps everyone accept your Pull Requests with maximum awesomeness:
 
-- [Code of Conduct](#code-of-conduct)
-- [General Steps](#general-steps)
-- [Commits and Pull Requests](#commits-and-pull-requests)
-  - [Conventional Commits](#conventional-commits)
-    - [Common types you can use](#common-types)
-- [Coding Standards](#coding-standards)
-- [Tests](#tests)
-
+- [ Code of Conduct](#-code-of-conduct)
+- [ General Steps](#-general-steps)
+- [ Commits and Pull Requests](#-commits-and-pull-requests)
+  - [ Conventional Commits](#-conventional-commits)
+    - [ Common types you can use (based on the Angular convention):](#-common-types-you-can-use-based-on-the-angular-convention)
+- [ Coding Standards](#-coding-standards)
+- [ Tests](#-tests)
 
 ## <a name="code-of-conduct"></a> Code of Conduct
 
 Please read and follow our [Code of Conduct][coc].
-
 
 ## <a name="general-steps"></a> General Steps
 
@@ -28,7 +26,6 @@ Please read and follow our [Code of Conduct][coc].
 7. Push to the branch: `git push origin feat/my-new-feature`.
 8. Submit a pull request.
 
-
 ## <a name="commits-and-pull-requests"></a> Commits and Pull Requests
 
 - :x: **AVOID** breaking the continuous integration build.
@@ -36,12 +33,12 @@ Please read and follow our [Code of Conduct][coc].
 - :heavy_check_mark: **DO** keep pull requests small so they can be easily reviewed.
 - :heavy_check_mark: **DO** only commit using conventional commit patterns.
 
-
 ### <a name="conventional-commits"></a> Conventional Commits
 
 To learn more about Conventional Commits, visit [Conventional Commits](https://conventionalcommits.org/).
 
 In general, the pattern mostly looks like this:
+
 ```
 <type>(<scope>): <short summary>
   │       │             │
@@ -49,16 +46,19 @@ In general, the pattern mostly looks like this:
   │       │
   │       └─⫸ Commit Scope: *
   │
-  └─⫸ Commit Type: feat|fix|docs|style|refactor|perf|build|test|ci|chore|merge|revert
+  └─⫸ Commit Type: feat|fix|docs|style|refactor|perf|build|test|ci|chore|merge|revert|ai
 ```
 
 Real world examples can look like this:
+
 ```
 chore: run tests on travis ci
 ```
+
 ```
 fix(server): send cors headers
 ```
+
 ```
 feat(blog): add comment section
 ```
@@ -75,9 +75,9 @@ feat(blog): add comment section
 - `test:` Adding missing tests or correcting existing tests
 - `ci:` Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)
 - `chore:` Other changes that don't modify src or test files
+- `ai`: Changes to AI tooling: skills, agent instructions (AGENTS.md, CLAUDE.md), prompts, harness config
 - `merge:` Merge a branch into another branch
 - `revert:` Reverts a previous commit
-
 
 ## <a name="coding-standards"></a> Coding Standards
 
@@ -86,7 +86,6 @@ feat(blog): add comment section
 - :heavy_check_mark: **DO** use language conventions to keep the code easy to understand.
 - :heavy_check_mark: **CONSIDER** using SOLID patterns.
 
-
 ## <a name="tests"></a> Tests
 
 - :heavy_check_mark: **DO** add a unit test if your Pull Request resolves an issue or adds features.
@@ -94,6 +93,5 @@ feat(blog): add comment section
 - :heavy_check_mark: **DO** add a test class for each feature and a test method for each assertion.
 - :heavy_check_mark: **DO** make sure unit tests pass.
 - :x: **AVOID** adding tests just to increase coverage on SonarCloud.
-
 
 [coc](./CODE_OF_CONDUCT.md)

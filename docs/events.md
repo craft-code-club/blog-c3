@@ -13,6 +13,7 @@ Campos suportados hoje:
 - `location` (string): local exibido no card e nos detalhes.
 - `type` (string): tipo do evento (exemplo: `online`, `hybrid`).
 - `banner` (string, opcional): nome da imagem do evento.
+- `image` (string, opcional): imagem do preview do link, no lugar do `banner`. Ver [og-images.md](og-images.md).
 - `registrationLink` (string, opcional): link de inscricao/participacao.
 - `recordingLink` (string, opcional): link da gravação ou live do evento.
 - `postLink` (string, opcional): link de artigo relacionado.

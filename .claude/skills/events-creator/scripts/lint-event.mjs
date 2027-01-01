@@ -11,7 +11,7 @@ import path from 'node:path';
 const SUPPORTED = [
   'title', 'description', 'date', 'time', 'location', 'type',
   'isLive', 'openSession', 'youtubeTitle',
-  'banner', 'registrationLink', 'recordingLink', 'postLink', 'excalidrawLink',
+  'banner', 'image', 'registrationLink', 'recordingLink', 'postLink', 'excalidrawLink',
   'speakers', 'tags',
 ];
 const REQUIRED = ['title', 'description', 'date', 'time', 'location', 'type'];
@@ -184,7 +184,7 @@ export function lintEvent(file, { allow = [] } = {}) {
   for (const k of ['isLive', 'openSession']) {
     if (k in data && typeof data[k] !== 'boolean') add('error', `type-${k}`, `${k} must be true or false (no quotes).`);
   }
-  for (const k of ['title', 'description', 'date', 'time', 'location', 'type', 'banner', 'youtubeTitle']) {
+  for (const k of ['title', 'description', 'date', 'time', 'location', 'type', 'banner', 'image', 'youtubeTitle']) {
     if (k in data && data[k] !== '' && typeof data[k] !== 'string') add('error', `type-${k}`, `${k} must be quoted text.`);
   }
 
