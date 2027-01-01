@@ -1,8 +1,8 @@
-# Template: `docs/sessions/<session-id>.TechnicalDebt.md`
+# Template: `.tmp/session-workflows/<session-id>.TechnicalDebt.md`
 
 Only off-path debt goes here; on-path debt is fixed in the task and not
 recorded. IDs are never reused.
-Status: `open` / `decided: <decision>`.
+Status: `open` / `decided: <decision>`. Update the status as soon as the user decides.
 
 ```markdown
 # Technical debt - <session-id>
@@ -10,7 +10,7 @@ Status: `open` / `decided: <decision>`.
 ## TD1 - Order totals are recomputed in three places
 
 **Status:** open
-**Where:** `src/.../CreateOrderHandler.cs`, `RepriceHandler.cs`, `RevenueQuery.cs`
+**Where:** `src/.../create-order-handler`, `reprice-handler`, `revenue-query`
 **What:** The same total calculation is copied three times, with different tax rounding.
 **Why it is debt:** A rule change needs three edits and the copies already disagree.
 **Risk if left:** Inconsistent totals between order, repricing and reports.
