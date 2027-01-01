@@ -136,6 +136,10 @@ Os roadmaps são recursos de aprendizado estruturados que ajudam a comunidade a 
 
 
 
+## ⚙️ CI
+
+Ver [docs/ci.md](docs/ci.md).
+
 ## 🤝 Contribuindo
 
 Contribuições são bem-vindas! Se você encontrou um bug ou tem uma sugestão de melhoria:
